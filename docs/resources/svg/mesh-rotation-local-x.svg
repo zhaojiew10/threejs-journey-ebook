@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">mesh.rotation.x：绕局部 X 轴旋转</title>
+  <desc id="desc">以 BoxGeometry(1,1,1) 为例，几何中心与 mesh 原点重合，局部 X 范围为 -0.5 到 0.5。旋转前后 X 轴和 mesh 原点保持不变，所有顶点绕原点旋转 45 度，mesh.position 不变</desc>
+  <defs>
+    <marker id="arrow-red" markerWidth="11" markerHeight="11" refX="9" refY="3.5" orient="auto"><path d="M0 0 10 3.5 0 7Z" fill="#d36565"/></marker>
+    <marker id="arrow-green" markerWidth="11" markerHeight="11" refX="9" refY="3.5" orient="auto"><path d="M0 0 10 3.5 0 7Z" fill="#579b68"/></marker>
+    <marker id="arrow-blue" markerWidth="11" markerHeight="11" refX="9" refY="3.5" orient="auto"><path d="M0 0 10 3.5 0 7Z" fill="#4b8fb8"/></marker>
+    <marker id="arrow-orange" markerWidth="11" markerHeight="11" refX="9" refY="3.5" orient="auto"><path d="M0 0 10 3.5 0 7Z" fill="#c7863e"/></marker>
+    <style>
+      .panel{fill:#fff;stroke:#b4cbd4;stroke-width:2}.title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.heading{font:600 20px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 18px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:16px 'Microsoft YaHei',sans-serif;fill:#526c78}.tiny{font:14px 'Microsoft YaHei',sans-serif;fill:#526c78}.code{font:16px 'Consolas','Courier New',monospace;fill:#173444}.axis{stroke:#d36565;stroke-width:3;fill:none;marker-end:url(#arrow-red)}.axis-y{stroke:#579b68;stroke-width:3;fill:none;marker-end:url(#arrow-green)}.axis-z{stroke:#4b8fb8;stroke-width:3;fill:none;marker-end:url(#arrow-blue)}.cube{stroke:#3e788c;stroke-width:2;stroke-linejoin:round;fill-opacity:.28}.front{fill:#bfe4e8}.top{fill:#e0f2f2}.side{fill:#8fc6d0}.pivot{fill:#173444;stroke:#fff;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="1200" height="620" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="48" text-anchor="middle">rotation.x：整个 mesh 绕局部 X 轴旋转</text>
+
+  <!-- 旋转前后对比 -->
+  <rect class="panel" x="40" y="80" width="650" height="480" rx="16"/>
+  <text class="heading" x="230" y="122" text-anchor="middle">旋转前</text>
+  <text class="heading" x="500" y="122" text-anchor="middle">旋转后 · 45°</text>
+
+  <!-- XYZ 参考轴统一绘制在透明立方体上方 -->
+  <text class="label" x="365" y="158" text-anchor="middle" fill="#b94f4f">XYZ 参考轴（红色 X 为旋转轴）</text>
+
+  <!-- 旋转前：顶面、正面、右侧面 -->
+  <polygon class="cube top" points="202,252 342,252 258,308 118,308"/>
+  <polygon class="cube front" points="118,308 258,308 258,448 118,448"/>
+  <polygon class="cube side" points="342,252 258,308 258,448 342,392"/>
+  <circle class="pivot" cx="230" cy="350" r="7"/>
+  <text class="tiny" x="230" y="478" text-anchor="middle">BoxGeometry(1, 1, 1)</text>
+  <text class="tiny" x="230" y="503" text-anchor="middle">几何中心 = mesh 原点</text>
+  <text class="tiny" x="230" y="528" text-anchor="middle">局部 X：-0.5 ～ +0.5</text>
+
+  <!-- 旋转后：同一几何体绕 X 轴旋转 45 度 -->
+  <polygon class="cube top" points="430,251 570,251 510.6,389.6 370.6,389.6"/>
+  <polygon class="cube front" points="430,449 370.6,389.6 510.6,389.6 570,449"/>
+  <polygon class="cube side" points="629.4,310.4 570,449 510.6,389.6 570,251"/>
+
+  <!-- 透过半透明几何体观察 XYZ 参考轴 -->
+  <path class="axis" d="M75 350 H655"/>
+  <path class="axis-y" d="M230 350 V215"/>
+  <path class="axis-y" d="M500 350 V215"/>
+  <path class="axis-z" d="M230 350 L115 465"/>
+  <path class="axis-z" d="M500 350 L385 465"/>
+  <text class="label" x="340" y="337" fill="#b94f4f">X</text>
+  <text class="label" x="610" y="337" fill="#b94f4f">X</text>
+  <text class="label" x="242" y="210" fill="#478857">Y</text>
+  <text class="label" x="512" y="210" fill="#478857">Y</text>
+  <text class="label" x="96" y="480" fill="#3d7fa7">Z</text>
+  <text class="label" x="366" y="480" fill="#3d7fa7">Z</text>
+  <circle class="pivot" cx="500" cy="350" r="7"/>
+  <text class="tiny" x="500" y="478" text-anchor="middle">mesh 原点不变</text>
+
+  <!-- 旋转方向提示 -->
+  <path d="M500 190 A90 90 0 0 1 590 255" fill="none" stroke="#c7863e" stroke-width="3" marker-end="url(#arrow-orange)"/>
+  <text class="small" x="590" y="205" text-anchor="middle" fill="#a66b2d">绕 X 轴</text>
+
+  <!-- 概念说明 -->
+  <rect class="panel" x="720" y="80" width="440" height="480" rx="16"/>
+  <text class="heading" x="940" y="122" text-anchor="middle">这行代码改变了什么？</text>
+  <rect x="750" y="148" width="380" height="60" rx="10" fill="#edf5f7"/>
+  <text class="code" x="940" y="185" text-anchor="middle">mesh.rotation.x = Math.PI * 0.25</text>
+
+  <circle cx="765" cy="253" r="14" fill="#d36565"/><text x="765" y="259" text-anchor="middle" fill="#fff" font-size="16">1</text>
+  <text class="label" x="795" y="250">所有顶点一起旋转</text>
+  <text class="small" x="795" y="277">不是逐个修改顶点的 position</text>
+
+  <circle cx="765" cy="328" r="14" fill="#579b68"/><text x="765" y="334" text-anchor="middle" fill="#fff" font-size="16">2</text>
+  <text class="label" x="795" y="325">旋转中心是 mesh 原点</text>
+  <text class="small" x="795" y="352">不是场景原点；本例中与几何中心重合</text>
+
+  <circle cx="765" cy="403" r="14" fill="#4b8fb8"/><text x="765" y="409" text-anchor="middle" fill="#fff" font-size="16">3</text>
+  <text class="label" x="795" y="400">mesh.position 不变</text>
+  <text class="small" x="795" y="427">改变的是朝向，不是对象的位置</text>
+
+  <text class="tiny" x="940" y="495" text-anchor="middle">若几何体偏离 mesh 原点，旋转时会绕该原点转动</text>
+  <text class="small" x="600" y="595" text-anchor="middle">rotation.x 设置的是绝对角度；持续旋转时可在动画循环中使用 rotation.x += ...</text>
+</svg>

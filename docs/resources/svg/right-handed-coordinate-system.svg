@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+  <title id="title">Three.js 右手坐标系</title>
+  <desc id="desc">Three.js 右手坐标系的三个正方向：X 轴向右，Y 轴向上，Z 轴朝向屏幕外，满足 X 叉乘 Y 等于 Z</desc>
+  <defs>
+    <marker id="arrow-red" markerWidth="11" markerHeight="11" refX="9" refY="3.5" orient="auto"><path d="M0 0 10 3.5 0 7Z" fill="#d36565"/></marker>
+    <marker id="arrow-green" markerWidth="11" markerHeight="11" refX="9" refY="3.5" orient="auto"><path d="M0 0 10 3.5 0 7Z" fill="#579b68"/></marker>
+    <marker id="arrow-blue" markerWidth="11" markerHeight="11" refX="9" refY="3.5" orient="auto"><path d="M0 0 10 3.5 0 7Z" fill="#4b8fb8"/></marker>
+    <style>
+      .panel{fill:#fff;stroke:#b4cbd4;stroke-width:2}.title{font:700 27px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 21px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:17px 'Microsoft YaHei',sans-serif;fill:#526c78}.axis{fill:none;stroke-width:4;stroke-linecap:round}.red{stroke:#d36565;marker-end:url(#arrow-red)}.green{stroke:#579b68;marker-end:url(#arrow-green)}.blue{stroke:#4b8fb8;marker-end:url(#arrow-blue)}
+    </style>
+  </defs>
+  <rect width="1000" height="600" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="500" y="52" text-anchor="middle">Three.js 右手坐标系</text>
+  <rect class="panel" x="40" y="85" width="920" height="450" rx="16"/>
+
+  <!-- 三个正方向 -->
+  <path d="M460 320 H800" class="axis red"/>
+  <path d="M460 320 V120" class="axis green"/>
+  <path d="M460 320 L225 475" class="axis blue"/>
+  <circle cx="460" cy="320" r="7" fill="#173444"/>
+  <text class="small" x="478" y="347">原点 O</text>
+
+  <text class="label" x="825" y="312" fill="#b94f4f">X</text>
+  <text class="small" x="680" y="360" text-anchor="middle">向右</text>
+  <text class="label" x="480" y="115" fill="#478857">Y</text>
+  <text class="small" x="525" y="155" text-anchor="middle">向上</text>
+  <text class="label" x="195" y="490" fill="#3d7fa7">Z</text>
+  <text class="small" x="280" y="510" text-anchor="middle">向屏幕外（朝向观察者）</text>
+
+  <!-- 右手坐标系关系 -->
+  <path d="M405 255 A65 65 0 0 1 515 255" fill="none" stroke="#b4cbd4" stroke-width="2" stroke-dasharray="5 5"/>
+  <text class="label" x="670" y="440" text-anchor="middle">X × Y = Z</text>
+  <text class="small" x="670" y="475" text-anchor="middle">三个坐标轴两两垂直</text>
+  <text class="small" x="500" y="575" text-anchor="middle">Z 轴正向从屏幕指向观察者；X、Y、Z 的顺序满足右手定则</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">局部坐标系与世界坐标系</title>
+  <desc id="desc">左侧展示子对象相对于父对象的位置，右侧展示父对象平移后子对象在世界坐标系中的位置。本例父对象位置为 2,1,0，子对象局部位置为 1,0,0，因此世界位置为 3,1,0</desc>
+  <defs>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#7893a0"/></marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#d36565"/></marker>
+    <style>
+      .panel{fill:#fff;stroke:#b4cbd4;stroke-width:2}.title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.heading{font:600 20px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 18px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:16px 'Microsoft YaHei',sans-serif;fill:#526c78}.tiny{font:14px 'Microsoft YaHei',sans-serif;fill:#526c78}.code{font:15px 'Consolas','Courier New',monospace;fill:#173444}.axis{stroke:#7893a0;stroke-width:2.5;fill:none;marker-end:url(#arrow-gray)}.guide{stroke:#7893a0;stroke-width:2;stroke-dasharray:6 5;fill:none;marker-end:url(#arrow-gray)}.local{stroke:#d36565;stroke-width:3;fill:none;marker-end:url(#arrow-red)}
+    </style>
+  </defs>
+  <rect width="1200" height="640" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="48" text-anchor="middle">局部坐标系与世界坐标系</text>
+
+  <!-- 局部坐标 -->
+  <rect class="panel" x="40" y="80" width="530" height="470" rx="16"/>
+  <text class="heading" x="305" y="122" text-anchor="middle">局部坐标：相对于父对象</text>
+  <path class="axis" d="M250 370 H500"/>
+  <path class="axis" d="M250 370 V170"/>
+  <text class="label" x="510" y="362">X<tspan baseline-shift="sub" font-size="12">parent</tspan></text>
+  <text class="label" x="260" y="165">Y<tspan baseline-shift="sub" font-size="12">parent</tspan></text>
+  <circle cx="250" cy="370" r="7" fill="#173444"/>
+  <text class="small" x="250" y="402" text-anchor="middle">父对象原点</text>
+  <text class="tiny" x="250" y="424" text-anchor="middle">Group</text>
+
+  <!-- 子对象在局部 X 正方向 1 单位处 -->
+  <path class="local" d="M250 370 H410"/>
+  <rect x="382" y="342" width="56" height="56" rx="7" fill="#bfe4e8" stroke="#3e788c" stroke-width="2"/>
+  <text class="small" x="410" y="430" text-anchor="middle">子对象</text>
+  <text class="code" x="335" y="315" text-anchor="middle">position = (1, 0, 0)</text>
+  <text class="small" x="335" y="485" text-anchor="middle">子对象的 position</text>
+  <text class="small" x="335" y="512" text-anchor="middle">只在父对象的坐标系中解释</text>
+
+  <!-- 世界坐标 -->
+  <rect class="panel" x="630" y="80" width="530" height="470" rx="16"/>
+  <text class="heading" x="895" y="122" text-anchor="middle">世界坐标：场景中的最终位置</text>
+  <path class="axis" d="M690 450 H1110"/>
+  <path class="axis" d="M690 450 V170"/>
+  <text class="label" x="1118" y="442">X<tspan baseline-shift="sub" font-size="12">world</tspan></text>
+  <text class="label" x="700" y="165">Y<tspan baseline-shift="sub" font-size="12">world</tspan></text>
+  <circle cx="690" cy="450" r="7" fill="#173444"/>
+  <text class="small" x="690" y="482" text-anchor="middle">世界原点 (0, 0, 0)</text>
+
+  <!-- 父对象平移后的局部坐标系 -->
+  <path class="guide" d="M690 450 L850 350"/>
+  <text class="code" x="745" y="315" text-anchor="middle">group = (2, 1, 0)</text>
+  <path class="axis" d="M850 350 H1040" opacity=".65"/>
+  <path class="axis" d="M850 350 V245" opacity=".65"/>
+  <circle cx="850" cy="350" r="7" fill="#173444"/>
+  <text class="small" x="850" y="415" text-anchor="middle">父对象原点</text>
+  <text class="tiny" x="850" y="437" text-anchor="middle">局部坐标系随父对象移动</text>
+
+  <!-- 世界中的子对象 -->
+  <path class="local" d="M850 350 H1010"/>
+  <rect x="982" y="322" width="56" height="56" rx="7" fill="#bfe4e8" stroke="#3e788c" stroke-width="2"/>
+  <text class="small" x="1010" y="410" text-anchor="middle">子对象</text>
+  <text class="code" x="1000" y="485" text-anchor="middle">world = (3, 1, 0)</text>
+  <text class="tiny" x="1000" y="510" text-anchor="middle">getWorldPosition()</text>
+
+  <text class="small" x="600" y="600" text-anchor="middle">本例仅平移：世界位置 = (2, 1, 0) + (1, 0, 0) = (3, 1, 0)</text>
+</svg>

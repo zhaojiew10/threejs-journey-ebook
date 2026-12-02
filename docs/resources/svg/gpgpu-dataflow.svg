@@ -10,7 +10,7 @@
   <g>
     <rect class="data" x="60" y="105" width="265" height="110" rx="14"/><text class="label" x="192" y="145" text-anchor="middle">初始数据纹理</text><text class="small" x="192" y="177" text-anchor="middle">每个纹素对应一个粒子</text><text class="code" x="103" y="201">RGBA → x, y, z, w</text>
     <rect class="data" x="465" y="100" width="270" height="115" rx="14"/><text class="label" x="600" y="140" text-anchor="middle">Render Target A</text><text class="small" x="600" y="173" text-anchor="middle">保存当前帧位置 / 速度</text><text class="code" x="513" y="199">textureA = currentState</text>
-    <rect class="stage" x="875" y="95" width="270" height="165" rx="14"/><text class="label" x="1010" y="135" text-anchor="middle">模拟片元着色器</text><text class="small" x="1010" y="167" text-anchor="middle">采样流场并更新状态</text><text class="code" x="920" y="204">newPosition = position</text><text class="code" x="955" y="231">+ velocity * dt</text>
+    <rect class="stage" x="875" y="95" width="270" height="165" rx="14"/><text class="label" x="1010" y="135" text-anchor="middle">模拟 fragment 着色器</text><text class="small" x="1010" y="167" text-anchor="middle">采样流场并更新状态</text><text class="code" x="920" y="204">newPosition = position</text><text class="code" x="955" y="231">+ velocity * dt</text>
     <path class="arrow" d="M325 157H455"/><path class="arrow" d="M735 157H865"/>
   </g>
   <g>

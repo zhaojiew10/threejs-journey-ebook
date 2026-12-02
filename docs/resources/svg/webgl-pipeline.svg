@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
   <title id="title">从 JavaScript 到屏幕像素的 WebGL 渲染流程</title>
-  <desc id="desc">场景、相机与材质经 Three.js 组织，由 WebGL 调用 GPU 的顶点处理、光栅化和片元处理，最终显示在画布中</desc>
+  <desc id="desc">场景、相机与材质经 Three.js 组织，由 WebGL 调用 GPU 的顶点处理、光栅化和 fragment 处理，最终显示在画布中</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#4b7285"/></marker>
     <style>
@@ -26,7 +26,7 @@
     <text class="label" x="1042" y="155" text-anchor="middle">Canvas</text>
     <text class="small" x="1042" y="191" text-anchor="middle">接收最终颜色缓冲</text>
     <text class="small" x="1042" y="220" text-anchor="middle">显示在网页中</text>
-    <path class="arrow" d="M275 180H340"/><path class="arrow" d="M570 180H635"/><path class="arrow" d="M865 180H930"/>
+    <path class="arrow" d="M275 180H340"/><path class="arrow" d="M570 180H635"/>
   </g>
   <rect x="165" y="315" width="870" height="225" rx="20" fill="#e4f3f5" stroke="#8cc8d1" stroke-width="2"/>
   <text class="label" x="600" y="355" text-anchor="middle">GPU 图形渲染管线</text>
@@ -36,12 +36,13 @@
     <text class="small" x="310" y="468" text-anchor="middle">计算顶点位置与插值数据</text>
     <rect class="box gpu" x="495" y="395" width="210" height="100" rx="12"/>
     <text class="label" x="600" y="435" text-anchor="middle">图元装配与光栅化</text>
-    <text class="small" x="600" y="468" text-anchor="middle">将三角形转换为片元</text>
+    <text class="small" x="600" y="468" text-anchor="middle">将三角形转换为 fragment</text>
     <rect class="box gpu" x="785" y="395" width="210" height="100" rx="12"/>
-    <text class="label" x="890" y="435" text-anchor="middle">片元着色器</text>
+    <text class="label" x="890" y="435" text-anchor="middle">fragment 着色器</text>
     <text class="small" x="890" y="468" text-anchor="middle">计算颜色、纹理与光照</text>
     <path class="arrow" d="M415 445H485"/><path class="arrow" d="M705 445H775"/>
   </g>
-  <path class="arrow" d="M755 250V280H1042V280V100" opacity=".65"/>
+  <path class="arrow" d="M755 250V280H310V385" opacity=".65"/>
+  <path class="arrow" d="M995 445H1042V260" opacity=".65"/>
   <text class="small" x="600" y="580" text-anchor="middle">Three.js 封装底层细节，同时保留对着色器和渲染过程的扩展能力</text>
 </svg>

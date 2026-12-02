@@ -31,8 +31,7 @@
 }
 
 .md-typeset p {
-  text-align: justify;
-  text-justify: inter-ideograph;
+  text-align: left;
 }
 
 .md-typeset img {

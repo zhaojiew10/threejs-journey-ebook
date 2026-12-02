@@ -1,6 +1,6 @@
 site_name: Three.js 从入门到实战
 site_description: 从 WebGL 与 Three.js 基础到 GLSL、Blender 和 React Three Fiber 实战，共 6 个部分、45 章
-site_author: Three.js Journey 课程学习笔记
+site_author: Three.js 从入门到实战
 site_url: https://zhaojiew10.github.io/threejs-journey-ebook/
 repo_url: https://github.com/zhaojiew10/threejs-journey-ebook
 edit_uri: edit/main/docs/
@@ -55,9 +55,8 @@ extra_css:
   - stylesheets/extra.css
 
 nav:
-  - 电子书首页: index.md
   - "第一部分 · Three.js 基础":
-      - "第 1 章 课程导论与 WebGL 基础": chapters/ch01.md
+      - "第 1 章 WebGL 基础与学习准备": chapters/ch01.md
       - "第 2 章 开发环境与第一个 Three.js 项目": chapters/ch02.md
       - "第 3 章 对象变换与动画": chapters/ch03.md
       - "第 4 章 相机与画布适配": chapters/ch04.md

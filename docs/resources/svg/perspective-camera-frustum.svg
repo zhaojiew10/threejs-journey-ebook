@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">PerspectiveCamera 视锥体与关键参数</title>
+  <desc id="desc">透视摄像机侧视图，展示垂直视野角度 fov、近裁剪面 near、远裁剪面 far，并用画布正视图标出宽度 width、高度 height 和宽高比 aspect</desc>
+  <defs>
+    <marker id="axis-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#6d8e9c"/></marker>
+    <marker id="dimension-arrow" markerWidth="8" markerHeight="8" refX="6" refY="2.5" orient="auto-start-reverse"><path d="M0 0 7 2.5 0 5Z" fill="#2995a5"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 20px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:16px 'Microsoft YaHei',sans-serif;fill:#526c78}.tiny{font:14px 'Microsoft YaHei',sans-serif;fill:#526c78}.guide{stroke:#6d8e9c;stroke-width:2.5;fill:none}.axis{stroke:#6d8e9c;stroke-width:2;stroke-dasharray:7 6;fill:none;marker-end:url(#axis-arrow)}.dimension{stroke:#2995a5;stroke-width:1.8;fill:none;marker-start:url(#dimension-arrow);marker-end:url(#dimension-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">PerspectiveCamera：视锥体与可见范围</text>
+
+  <!-- 可见区域：near 与 far 之间 -->
+  <path d="M400 250 L850 140 L850 500 L400 390 Z" fill="#dff2f3" stroke="none"/>
+  <path class="guide" d="M150 320 L850 140 M150 320 L850 500"/>
+
+  <!-- 摄像机 -->
+  <rect x="65" y="292" width="70" height="56" rx="10" fill="#375c6d"/>
+  <path d="M135 302 L158 320 L135 338 Z" fill="#375c6d"/>
+  <circle cx="100" cy="320" r="13" fill="#eaf7f8"/>
+  <text class="small" x="110" y="378" text-anchor="middle">Camera</text>
+
+  <!-- fov 角度弧 -->
+  <path d="M214 284 A75 75 0 0 1 214 356" fill="none" stroke="#d28b47" stroke-width="3"/>
+  <text class="label" x="220" y="250" text-anchor="middle" fill="#a66b2d">fov</text>
+  <text class="tiny" x="220" y="274" text-anchor="middle">垂直视野角度</text>
+
+  <!-- 中心轴 -->
+  <path class="axis" d="M160 320 H1080"/>
+
+  <!-- 近、远裁剪面 -->
+  <line x1="400" y1="240" x2="400" y2="400" stroke="#2995a5" stroke-width="5"/>
+  <text class="label" x="400" y="216" text-anchor="middle">近裁剪面</text>
+  <text class="small" x="400" y="240" text-anchor="middle">near = 0.1</text>
+  <line x1="850" y1="130" x2="850" y2="510" stroke="#d28b47" stroke-width="5"/>
+  <text class="label" x="850" y="102" text-anchor="middle">远裁剪面</text>
+  <text class="small" x="850" y="126" text-anchor="middle">far = 1000</text>
+
+  <!-- 可见与不可见对象 -->
+  <rect x="315" y="303" width="34" height="34" rx="5" fill="#f5deda" stroke="#c66c60" stroke-width="2"/>
+  <path d="M321 309 L343 331 M343 309 L321 331" stroke="#c66c60" stroke-width="2"/>
+  <text class="small" x="332" y="425" text-anchor="middle">near 之前</text>
+  <text class="tiny" x="332" y="447" text-anchor="middle">不可见</text>
+
+  <rect x="600" y="297" width="46" height="46" rx="6" fill="#dcefdc" stroke="#5c9b67" stroke-width="2"/>
+  <path d="M600 297 L623 282 L669 282 L646 297 M646 343 L669 328 L669 282 M600 297 L623 282 L623 328 L600 343" fill="none" stroke="#5c9b67" stroke-width="2"/>
+  <text class="small" x="635" y="377" text-anchor="middle">视锥体内</text>
+  <text class="tiny" x="635" y="399" text-anchor="middle">可见</text>
+
+  <rect x="980" y="303" width="34" height="34" rx="5" fill="#f5deda" stroke="#c66c60" stroke-width="2"/>
+  <path d="M986 309 L1008 331 M1008 309 L986 331" stroke="#c66c60" stroke-width="2"/>
+  <text class="small" x="997" y="369" text-anchor="middle">far 之后</text>
+  <text class="tiny" x="997" y="391" text-anchor="middle">不可见</text>
+
+  <!-- aspect：画布正视图 -->
+  <rect x="885" y="410" width="275" height="180" rx="12" fill="#fff" stroke="#a9c3ce" stroke-width="2"/>
+  <text class="label" x="1027" y="440" text-anchor="middle">aspect = width / height</text>
+  <rect x="970" y="455" width="120" height="90" fill="#eaf7f8" stroke="#2995a5" stroke-width="2"/>
+  <text class="small" x="1030" y="506" text-anchor="middle">4 : 3 画布</text>
+  <path class="dimension" d="M970 562 H1090"/>
+  <text class="small" x="1030" y="584" text-anchor="middle">width</text>
+  <path class="dimension" d="M950 455 V545"/>
+  <text class="small" transform="translate(925 500) rotate(-90)" text-anchor="middle">height</text>
+
+  <text class="small" x="600" y="610" text-anchor="middle">对象需要位于视锥体内，并处于 near 与 far 之间，才会被渲染</text>
+</svg>
