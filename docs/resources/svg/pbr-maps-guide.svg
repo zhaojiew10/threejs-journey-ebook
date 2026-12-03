@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">PBR 表面纹理图例</title>
+  <desc id="desc">环境光遮蔽纹理增强缝隙暗部，金属度纹理控制非金属到金属的变化，粗糙度纹理控制反射从清晰到分散。多种纹理与光照共同参与 PBR 计算</desc>
+  <defs>
+    <radialGradient id="matte-sphere" cx="35%" cy="28%" r="70%"><stop offset="0" stop-color="#d9e4ea"/><stop offset="0.45" stop-color="#7993a1"/><stop offset="1" stop-color="#263c48"/></radialGradient>
+    <radialGradient id="metal-sphere" cx="32%" cy="25%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="0.16" stop-color="#aee8f0"/><stop offset="0.34" stop-color="#24414e"/><stop offset="0.52" stop-color="#d6f4f5"/><stop offset="0.72" stop-color="#355463"/><stop offset="1" stop-color="#101d25"/></radialGradient>
+    <radialGradient id="smooth-sphere" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="0.08" stop-color="#fff"/><stop offset="0.12" stop-color="#7f9aa8"/><stop offset="0.55" stop-color="#46616e"/><stop offset="1" stop-color="#1d303a"/></radialGradient>
+    <radialGradient id="rough-sphere" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#d7e5e9"/><stop offset="0.4" stop-color="#78929e"/><stop offset="1" stop-color="#263c48"/></radialGradient>
+    <radialGradient id="ao-shadow"><stop offset="0" stop-color="#111" stop-opacity="0.75"/><stop offset="1" stop-color="#111" stop-opacity="0"/></radialGradient>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 20px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 17px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:15px 'Microsoft YaHei',sans-serif;fill:#526c78}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">PBR 表面纹理图例</text>
+
+  <!-- AO -->
+  <rect x="40" y="90" width="350" height="400" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="215" y="135" text-anchor="middle">环境光遮蔽 AO</text>
+  <rect x="90" y="205" width="110" height="110" rx="5" fill="#9ab2bc" stroke="#52707e" stroke-width="2"/>
+  <rect x="200" y="175" width="110" height="140" rx="5" fill="#bfd0d6" stroke="#52707e" stroke-width="2"/>
+  <ellipse cx="205" cy="290" rx="95" ry="70" fill="url(#ao-shadow)"/>
+  <path d="M200 180 V315" stroke="#263c48" stroke-width="7" opacity="0.65"/>
+  <text class="label" x="215" y="365" text-anchor="middle">缝隙与接触处更暗</text>
+  <text class="small" x="215" y="405" text-anchor="middle">增强局部层次</text>
+  <text class="small" x="215" y="435" text-anchor="middle">不是实时灯光阴影</text>
+
+  <!-- 金属度 -->
+  <rect x="425" y="90" width="350" height="400" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="600" y="135" text-anchor="middle">金属度 Metalness</text>
+  <circle cx="515" cy="255" r="70" fill="url(#matte-sphere)"/>
+  <circle cx="685" cy="255" r="70" fill="url(#metal-sphere)"/>
+  <text class="label" x="515" y="355" text-anchor="middle">黑色：非金属</text>
+  <text class="label" x="685" y="355" text-anchor="middle">白色：金属</text>
+  <text class="small" x="600" y="405" text-anchor="middle">影响表面反射特征</text>
+  <text class="small" x="600" y="435" text-anchor="middle">灰度表示过渡状态</text>
+
+  <!-- 粗糙度 -->
+  <rect x="810" y="90" width="350" height="400" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="985" y="135" text-anchor="middle">粗糙度 Roughness</text>
+  <circle cx="900" cy="255" r="70" fill="url(#smooth-sphere)"/>
+  <circle cx="1070" cy="255" r="70" fill="url(#rough-sphere)"/>
+  <text class="label" x="900" y="355" text-anchor="middle">低：反射集中</text>
+  <text class="label" x="1070" y="355" text-anchor="middle">高：反射分散</text>
+  <text class="small" x="985" y="405" text-anchor="middle">高光由锐利变得宽泛</text>
+  <text class="small" x="985" y="435" text-anchor="middle">不改变几何体形状</text>
+
+  <!-- PBR 流程 -->
+  <rect x="65" y="530" width="1070" height="75" rx="12" fill="#eaf7f8" stroke="#c5dfe3" stroke-width="1.5"/>
+  <text class="label" x="600" y="562" text-anchor="middle">颜色 + Alpha + 高度 / 法线 + AO + 金属度 + 粗糙度</text>
+  <text class="small" x="600" y="590" text-anchor="middle">多种输入共同参与光照计算，形成最终的 PBR 表面效果</text>
+</svg>

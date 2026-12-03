@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">鼠标坐标转换</title>
+  <desc id="desc">鼠标坐标转换的三个阶段：浏览器视口中的像素坐标，除以画布尺寸后的零到一归一化坐标，以及减去零点五并反转 Y 后得到的中心原点坐标</desc>
+  <defs>
+    <marker id="flow-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#6d8e9c"/></marker>
+    <marker id="axis-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 8 3 0 6Z" fill="#2995a5"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 20px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 16px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:15px 'Microsoft YaHei',sans-serif;fill:#526c78}.tiny{font:14px 'Microsoft YaHei',sans-serif;fill:#526c78}.canvas{fill:#fff;stroke:#8caab8;stroke-width:2.5}.flow{stroke:#6d8e9c;stroke-width:2.5;fill:none;marker-end:url(#flow-arrow)}.axis{stroke:#2995a5;stroke-width:2;fill:none;marker-end:url(#axis-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">鼠标坐标转换</text>
+
+  <text class="subtitle" x="210" y="112" text-anchor="middle">① 浏览器像素坐标</text>
+  <text class="subtitle" x="600" y="112" text-anchor="middle">② 归一化到 0～1</text>
+  <text class="subtitle" x="990" y="112" text-anchor="middle">③ 中心原点，Y 向上</text>
+  <text class="small" x="210" y="143" text-anchor="middle">原点在左上角，Y 向下</text>
+  <text class="small" x="600" y="143" text-anchor="middle">分别除以画布宽度和高度</text>
+  <text class="small" x="990" y="143" text-anchor="middle">减去 0.5，并对 Y 取反</text>
+
+  <!-- 阶段一：像素坐标 -->
+  <rect class="canvas" x="70" y="175" width="280" height="210" rx="4"/>
+  <path d="M70 410 H350 M70 175 V385" stroke="#c5d5dc" stroke-width="2"/>
+  <text class="tiny" x="70" y="434">Y 向下增大</text>
+  <text class="tiny" x="350" y="434" text-anchor="end">X 向右增大</text>
+  <circle cx="88" cy="193" r="6" fill="#d28b47"/>
+  <text class="small" x="103" y="199">(0, 0)</text>
+  <circle cx="210" cy="280" r="6" fill="#2995a5"/>
+  <text class="label" x="225" y="274">(400, 300)</text>
+  <circle cx="332" cy="367" r="6" fill="#d28b47"/>
+  <text class="small" x="317" y="361" text-anchor="end">(800, 600)</text>
+  <text class="tiny" x="210" y="465" text-anchor="middle">示例画布：800 × 600</text>
+
+  <!-- 转换箭头一 -->
+  <path class="flow" d="M370 280 H430"/>
+  <text class="tiny" x="400" y="255" text-anchor="middle">÷ 宽、高</text>
+
+  <!-- 阶段二：0～1 -->
+  <rect class="canvas" x="460" y="175" width="280" height="210" rx="4"/>
+  <path d="M460 280 H740 M600 175 V385" stroke="#e0e9ed" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <circle cx="478" cy="193" r="6" fill="#d28b47"/>
+  <text class="small" x="493" y="199">(0, 0)</text>
+  <circle cx="600" cy="280" r="6" fill="#2995a5"/>
+  <text class="label" x="615" y="274">(0.5, 0.5)</text>
+  <circle cx="722" cy="367" r="6" fill="#d28b47"/>
+  <text class="small" x="707" y="361" text-anchor="end">(1, 1)</text>
+  <text class="tiny" x="600" y="434" text-anchor="middle">坐标不再依赖具体像素尺寸</text>
+  <text class="tiny" x="600" y="465" text-anchor="middle">cursor = pixel / size</text>
+
+  <!-- 转换箭头二 -->
+  <path class="flow" d="M760 280 H820"/>
+  <text class="tiny" x="790" y="248" text-anchor="middle">- 0.5</text>
+  <text class="tiny" x="790" y="270" text-anchor="middle">Y 取反</text>
+
+  <!-- 阶段三：中心原点 -->
+  <rect class="canvas" x="850" y="175" width="280" height="210" rx="4"/>
+  <path class="axis" d="M865 280 H1110"/>
+  <path class="axis" d="M990 370 V190"/>
+  <text class="tiny" x="1110" y="265" text-anchor="end">X</text>
+  <text class="tiny" x="1005" y="200">Y</text>
+  <circle cx="868" cy="193" r="6" fill="#d28b47"/>
+  <text class="small" x="883" y="199">(-0.5, 0.5)</text>
+  <circle cx="990" cy="280" r="6" fill="#2995a5"/>
+  <text class="label" x="1005" y="274">(0, 0)</text>
+  <circle cx="1112" cy="367" r="6" fill="#d28b47"/>
+  <text class="small" x="1097" y="350" text-anchor="end">(0.5, -0.5)</text>
+  <text class="tiny" x="990" y="434" text-anchor="middle">范围：X、Y 均为 -0.5～0.5</text>
+  <text class="tiny" x="990" y="465" text-anchor="middle">cursor = normalized - 0.5（Y 再取反）</text>
+
+  <!-- 总结 -->
+  <rect x="70" y="515" width="1060" height="80" rx="12" fill="#eaf7f8" stroke="#c5dfe3" stroke-width="1.5"/>
+  <text class="label" x="600" y="550" text-anchor="middle">转换结果：鼠标位于画面中心时为 (0, 0)，向左、向下为负，向右、向上为正</text>
+  <text class="small" x="600" y="578" text-anchor="middle">之后可将 cursor.x、cursor.y 乘以移动幅度，用于控制相机或物体</text>
+</svg>

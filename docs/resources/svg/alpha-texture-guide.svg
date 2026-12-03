@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">Alpha 纹理与透明度</title>
+  <desc id="desc">Alpha 灰度纹理由黑到白分为四个区域，对应隐藏、较低透明度、较高透明度和完全可见。右侧用棋盘背景展示紫色表面的透明效果</desc>
+  <defs>
+    <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#fff"/><rect width="16" height="16" fill="#cbd5e1"/><rect x="16" y="16" width="16" height="16" fill="#cbd5e1"/></pattern>
+    <marker id="flow-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#6d8e9c"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 20px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 18px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:16px 'Microsoft YaHei',sans-serif;fill:#526c78}.flow{stroke:#6d8e9c;stroke-width:2.5;fill:none;marker-end:url(#flow-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="600" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">Alpha 纹理与透明度</text>
+  <text class="subtitle" x="270" y="115" text-anchor="middle">Alpha 灰度纹理</text>
+  <text class="subtitle" x="900" y="115" text-anchor="middle">叠加紫色材质后的效果</text>
+
+  <!-- Alpha 灰度样本 -->
+  <rect x="70" y="160" width="400" height="220" rx="8" fill="#fff" stroke="#8caab8" stroke-width="2"/>
+  <path d="M70 160H170V380H70Z" fill="#000"/>
+  <path d="M170 160H270V380H170Z" fill="#555"/>
+  <path d="M270 160H370V380H270Z" fill="#aaa"/>
+  <path d="M370 160H470V380H370Z" fill="#fff"/>
+  <text class="label" x="120" y="420" text-anchor="middle">黑色</text>
+  <text class="label" x="220" y="420" text-anchor="middle">深灰</text>
+  <text class="label" x="320" y="420" text-anchor="middle">浅灰</text>
+  <text class="label" x="420" y="420" text-anchor="middle">白色</text>
+  <text class="small" x="120" y="452" text-anchor="middle">0%</text>
+  <text class="small" x="220" y="452" text-anchor="middle">约 35%</text>
+  <text class="small" x="320" y="452" text-anchor="middle">约 70%</text>
+  <text class="small" x="420" y="452" text-anchor="middle">100%</text>
+
+  <path class="flow" d="M510 270 H650"/>
+  <text class="small" x="580" y="245" text-anchor="middle">控制可见程度</text>
+
+  <!-- 棋盘背景上的透明结果 -->
+  <rect x="700" y="160" width="400" height="220" rx="8" fill="url(#checker)" stroke="#8caab8" stroke-width="2"/>
+  <path d="M800 160H900V380H800Z" fill="#a778d8" opacity="0.35"/>
+  <path d="M900 160H1000V380H900Z" fill="#a778d8" opacity="0.7"/>
+  <path d="M1000 160H1100V380H1000Z" fill="#a778d8"/>
+  <text class="label" x="750" y="420" text-anchor="middle">隐藏</text>
+  <text class="label" x="850" y="420" text-anchor="middle">较透明</text>
+  <text class="label" x="950" y="420" text-anchor="middle">较不透明</text>
+  <text class="label" x="1050" y="420" text-anchor="middle">完全可见</text>
+  <text class="small" x="850" y="452" text-anchor="middle">背景透出较多</text>
+  <text class="small" x="950" y="452" text-anchor="middle">背景透出较少</text>
+
+  <rect x="70" y="500" width="1030" height="55" rx="10" fill="#eaf7f8"/>
+  <text class="label" x="600" y="535" text-anchor="middle">灰度越亮，表面越可见；灰度越暗，背景透出越明显</text>
+</svg>

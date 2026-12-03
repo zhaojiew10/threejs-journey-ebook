@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
-  <title id="title">PerspectiveCamera 视锥体与关键参数</title>
+  <title id="title">透视相机视锥体</title>
   <desc id="desc">透视摄像机侧视图，展示垂直视野角度 fov、近裁剪面 near、远裁剪面 far，并用画布正视图标出宽度 width、高度 height 和宽高比 aspect</desc>
   <defs>
     <marker id="axis-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#6d8e9c"/></marker>
@@ -9,7 +9,7 @@
     </style>
   </defs>
   <rect width="1200" height="650" rx="18" fill="#f6f9fb"/>
-  <text class="title" x="600" y="52" text-anchor="middle">PerspectiveCamera：视锥体与可见范围</text>
+  <text class="title" x="600" y="52" text-anchor="middle">透视相机视锥体</text>
 
   <!-- 可见区域：near 与 far 之间 -->
   <path d="M400 250 L850 140 L850 500 L400 390 Z" fill="#dff2f3" stroke="none"/>

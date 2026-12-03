@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">像素比、GPU 工作量与显示大小</title>
+  <desc id="desc">在 CSS 画布四百乘四百、设备像素比为二的条件下，对比 Three.js 渲染像素比一、二、三。内部渲染像素分别为十六万、六十四万和一百四十四万，最终都显示到八百乘八百的物理区域</desc>
+  <defs>
+    <pattern id="grid-1" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="#eaf7f8"/><path d="M15 0H0V15" fill="none" stroke="#6d8e9c" stroke-width="1.5"/></pattern>
+    <pattern id="grid-2" width="7.5" height="7.5" patternUnits="userSpaceOnUse"><rect width="7.5" height="7.5" fill="#eaf7f8"/><path d="M7.5 0H0V7.5" fill="none" stroke="#6d8e9c" stroke-width="1"/></pattern>
+    <pattern id="grid-3" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#eaf7f8"/><path d="M5 0H0V5" fill="none" stroke="#6d8e9c" stroke-width="0.8"/></pattern>
+    <marker id="flow-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#6d8e9c"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 18px 'Microsoft YaHei',sans-serif;fill:#526c78}.header{font:600 17px 'Microsoft YaHei',sans-serif;fill:#173444}.ratio{font:700 28px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 17px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:15px 'Microsoft YaHei',sans-serif;fill:#526c78}.flow{stroke:#6d8e9c;stroke-width:2.5;fill:none;marker-end:url(#flow-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="680" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="48" text-anchor="middle">像素比、GPU 工作量与显示大小</text>
+  <text class="subtitle" x="600" y="82" text-anchor="middle">条件：CSS 画布 400 × 400，设备像素比为 2</text>
+
+  <text class="header" x="150" y="130" text-anchor="middle">Three.js 像素比</text>
+  <text class="header" x="465" y="130" text-anchor="middle">GPU 内部渲染</text>
+  <text class="header" x="735" y="130" text-anchor="middle">浏览器合成</text>
+  <text class="header" x="1000" y="130" text-anchor="middle">最终物理显示</text>
+
+  <!-- 像素比 1 -->
+  <rect x="50" y="155" width="1100" height="120" rx="14" fill="#fff" stroke="#ead7d2" stroke-width="2"/>
+  <text class="ratio" x="150" y="210" text-anchor="middle">1</text>
+  <text class="small" x="150" y="242" text-anchor="middle">细节较少</text>
+  <rect x="305" y="180" width="60" height="60" fill="url(#grid-1)" stroke="#6d8e9c" stroke-width="2"/>
+  <text class="label" x="475" y="207" text-anchor="middle">400 × 400</text>
+  <text class="small" x="475" y="238" text-anchor="middle">16 万渲染像素</text>
+  <path class="flow" d="M625 215 H690"/>
+  <text class="small" x="745" y="207" text-anchor="middle">放大</text>
+  <text class="small" x="745" y="238" text-anchor="middle">可能模糊</text>
+  <rect x="890" y="175" width="80" height="80" fill="#111827" stroke="#2995a5" stroke-width="2.5"/>
+  <circle cx="930" cy="215" r="23" fill="#86efac" opacity="0.8"/>
+  <text class="label" x="1040" y="207" text-anchor="middle">800 × 800</text>
+  <text class="small" x="1040" y="238" text-anchor="middle">大小不变</text>
+
+  <!-- 像素比 2 -->
+  <rect x="50" y="300" width="1100" height="120" rx="14" fill="#fff" stroke="#9fc9ab" stroke-width="2.5"/>
+  <text class="ratio" x="150" y="355" text-anchor="middle">2</text>
+  <text class="small" x="150" y="387" text-anchor="middle">匹配设备</text>
+  <rect x="305" y="325" width="60" height="60" fill="url(#grid-2)" stroke="#6d8e9c" stroke-width="2"/>
+  <text class="label" x="475" y="352" text-anchor="middle">800 × 800</text>
+  <text class="small" x="475" y="383" text-anchor="middle">64 万渲染像素</text>
+  <path class="flow" d="M625 360 H690"/>
+  <text class="small" x="745" y="352" text-anchor="middle">匹配显示</text>
+  <text class="small" x="745" y="383" text-anchor="middle">细节完整</text>
+  <rect x="890" y="320" width="80" height="80" fill="#111827" stroke="#2995a5" stroke-width="2.5"/>
+  <circle cx="930" cy="360" r="23" fill="#86efac"/>
+  <text class="label" x="1040" y="352" text-anchor="middle">800 × 800</text>
+  <text class="small" x="1040" y="383" text-anchor="middle">大小不变</text>
+
+  <!-- 像素比 3 -->
+  <rect x="50" y="445" width="1100" height="120" rx="14" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="ratio" x="150" y="500" text-anchor="middle">3</text>
+  <text class="small" x="150" y="532" text-anchor="middle">开销较高</text>
+  <rect x="305" y="470" width="60" height="60" fill="url(#grid-3)" stroke="#6d8e9c" stroke-width="2"/>
+  <text class="label" x="475" y="497" text-anchor="middle">1200 × 1200</text>
+  <text class="small" x="475" y="528" text-anchor="middle">144 万渲染像素</text>
+  <path class="flow" d="M625 505 H690"/>
+  <text class="small" x="745" y="497" text-anchor="middle">缩小</text>
+  <text class="small" x="745" y="528" text-anchor="middle">收益可能有限</text>
+  <rect x="890" y="465" width="80" height="80" fill="#111827" stroke="#2995a5" stroke-width="2.5"/>
+  <circle cx="930" cy="505" r="23" fill="#86efac"/>
+  <text class="label" x="1040" y="497" text-anchor="middle">800 × 800</text>
+  <text class="small" x="1040" y="528" text-anchor="middle">大小不变</text>
+
+  <text class="header" x="600" y="625" text-anchor="middle">屏幕物理像素不变；提高像素比会增加 GPU 内部渲染量与性能开销</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">正交相机与画布宽高比</title>
+  <desc id="desc">对比正交相机未适配和已适配画布宽高比的情况：前者将正方形世界可见范围映射到矩形画布，导致物体横向拉伸；后者按宽高比扩大水平可见范围，使物体比例保持不变</desc>
+  <defs>
+    <marker id="flow-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#6d8e9c"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 21px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 17px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:16px 'Microsoft YaHei',sans-serif;fill:#526c78}.tiny{font:14px 'Microsoft YaHei',sans-serif;fill:#526c78}.flow{stroke:#6d8e9c;stroke-width:2.5;fill:none;marker-end:url(#flow-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">正交相机与画布宽高比</text>
+
+  <rect x="40" y="90" width="540" height="450" rx="16" fill="#fff" stroke="#ead7d2" stroke-width="2"/>
+  <rect x="620" y="90" width="540" height="450" rx="16" fill="#fff" stroke="#cde2d4" stroke-width="2"/>
+  <text class="subtitle" x="310" y="135" text-anchor="middle">未适配宽高比</text>
+  <text class="subtitle" x="890" y="135" text-anchor="middle">按 aspect 适配后</text>
+
+  <!-- 未适配：正方形世界范围 -->
+  <rect x="90" y="190" width="130" height="130" fill="#eaf7f8" stroke="#2995a5" stroke-width="2.5"/>
+  <rect x="135" y="230" width="40" height="40" fill="#dcefdc" stroke="#5c9b67" stroke-width="2"/>
+  <text class="small" x="155" y="350" text-anchor="middle">世界范围：2 × 2</text>
+  <text class="tiny" x="155" y="375" text-anchor="middle">物体原本是正方形</text>
+  <path class="flow" d="M240 255 H320"/>
+  <text class="tiny" x="280" y="235" text-anchor="middle">铺满画布</text>
+
+  <!-- 未适配：矩形画布中的拉伸结果 -->
+  <rect x="340" y="190" width="190" height="143" fill="#f7fafb" stroke="#6d8e9c" stroke-width="2.5"/>
+  <rect x="400" y="234" width="70" height="53" fill="#f5deda" stroke="#c66c60" stroke-width="2"/>
+  <text class="small" x="435" y="350" text-anchor="middle">画布：800 × 600</text>
+  <text class="tiny" x="435" y="375" text-anchor="middle">显示后变成矩形</text>
+  <text class="label" x="310" y="435" text-anchor="middle">X：400 像素/单位</text>
+  <text class="label" x="310" y="465" text-anchor="middle">Y：300 像素/单位</text>
+  <text class="label" x="310" y="510" text-anchor="middle" fill="#b4574d">比例不同，物体被横向拉长</text>
+
+  <!-- 已适配：按 4:3 扩大世界水平范围 -->
+  <rect x="665" y="190" width="174" height="130" fill="#eaf7f8" stroke="#2995a5" stroke-width="2.5"/>
+  <rect x="732" y="230" width="40" height="40" fill="#dcefdc" stroke="#5c9b67" stroke-width="2"/>
+  <text class="small" x="752" y="350" text-anchor="middle">世界范围：2.667 × 2</text>
+  <text class="tiny" x="752" y="375" text-anchor="middle">左右边界乘以 aspect</text>
+  <path class="flow" d="M855 255 H935"/>
+  <text class="tiny" x="895" y="235" text-anchor="middle">铺满画布</text>
+
+  <!-- 已适配：物体比例恢复 -->
+  <rect x="950" y="190" width="170" height="128" fill="#f7fafb" stroke="#6d8e9c" stroke-width="2.5"/>
+  <rect x="1012" y="231" width="45" height="45" fill="#dcefdc" stroke="#5c9b67" stroke-width="2"/>
+  <text class="small" x="1035" y="350" text-anchor="middle">画布：800 × 600</text>
+  <text class="tiny" x="1035" y="375" text-anchor="middle">物体仍显示为正方形</text>
+  <text class="label" x="890" y="435" text-anchor="middle">X：300 像素/单位</text>
+  <text class="label" x="890" y="465" text-anchor="middle">Y：300 像素/单位</text>
+  <text class="label" x="890" y="510" text-anchor="middle" fill="#477f53">比例一致，物体保持原始形状</text>
+
+  <text class="small" x="600" y="600" text-anchor="middle">关键：让 X、Y 方向的“像素 / 世界单位”比例保持一致</text>
+</svg>

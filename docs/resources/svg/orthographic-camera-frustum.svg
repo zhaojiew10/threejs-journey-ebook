@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">正交相机视锥体</title>
+  <desc id="desc">正交相机的侧视图与正视图，展示长方体视锥、上下左右边界以及近裁剪面和远裁剪面</desc>
+  <defs>
+    <marker id="axis-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#6d8e9c"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 19px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 18px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:16px 'Microsoft YaHei',sans-serif;fill:#526c78}.tiny{font:14px 'Microsoft YaHei',sans-serif;fill:#526c78}.guide{stroke:#6d8e9c;stroke-width:2.5;fill:none}.axis{stroke:#6d8e9c;stroke-width:2;stroke-dasharray:7 6;fill:none;marker-end:url(#axis-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">正交相机视锥体</text>
+  <text class="subtitle" x="420" y="102" text-anchor="middle">侧视图：上下边界与深度</text>
+  <text class="subtitle" x="1000" y="102" text-anchor="middle">正视图：左右边界</text>
+
+  <!-- 长方体可见区域与平行边界 -->
+  <rect x="380" y="220" width="360" height="200" fill="#dff2f3"/>
+  <path class="guide" d="M150 220 H740 M150 420 H740"/>
+  <path class="axis" d="M150 320 H790"/>
+
+  <!-- 摄像机 -->
+  <rect x="65" y="292" width="70" height="56" rx="10" fill="#375c6d"/>
+  <path d="M135 302 L158 320 L135 338 Z" fill="#375c6d"/>
+  <circle cx="100" cy="320" r="13" fill="#eaf7f8"/>
+  <text class="small" x="110" y="378" text-anchor="middle">Camera</text>
+
+  <!-- 近、远裁剪面 -->
+  <line x1="380" y1="205" x2="380" y2="435" stroke="#2995a5" stroke-width="5"/>
+  <text class="label" x="380" y="145" text-anchor="middle">近裁剪面</text>
+  <text class="small" x="380" y="174" text-anchor="middle">near = 0.1</text>
+  <line x1="740" y1="205" x2="740" y2="435" stroke="#d28b47" stroke-width="5"/>
+  <text class="label" x="740" y="145" text-anchor="middle">远裁剪面</text>
+  <text class="small" x="740" y="174" text-anchor="middle">far = 100</text>
+
+  <!-- 上下边界 -->
+  <text class="label" x="555" y="202" text-anchor="middle">top = 1</text>
+  <text class="label" x="555" y="454" text-anchor="middle">bottom = -1</text>
+
+  <!-- 相同大小的物体：不随深度缩小 -->
+  <rect x="460" y="296" width="48" height="48" rx="6" fill="#dcefdc" stroke="#5c9b67" stroke-width="2"/>
+  <path d="M460 296 L484 280 L532 280 L508 296 M508 344 L532 328 L532 280 M460 296 L484 280 L484 328 L460 344" fill="none" stroke="#5c9b67" stroke-width="2"/>
+  <rect x="610" y="296" width="48" height="48" rx="6" fill="#dcefdc" stroke="#5c9b67" stroke-width="2"/>
+  <path d="M610 296 L634 280 L682 280 L658 296 M658 344 L682 328 L682 280 M610 296 L634 280 L634 328 L610 344" fill="none" stroke="#5c9b67" stroke-width="2"/>
+  <text class="small" x="570" y="385" text-anchor="middle">相同大小的物体，显示尺寸不随深度改变</text>
+  <text class="small" x="420" y="510" text-anchor="middle">投影线彼此平行，可见范围是长方体</text>
+
+  <!-- 投影平面正视图 -->
+  <rect x="850" y="130" width="300" height="400" rx="14" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <rect x="900" y="245" width="200" height="150" fill="#eaf7f8" stroke="#2995a5" stroke-width="3"/>
+  <path class="axis" d="M1000 215 V425"/>
+  <path class="axis" d="M870 320 H1130"/>
+  <text class="label" x="1000" y="222" text-anchor="middle">top = 1</text>
+  <text class="label" x="1000" y="428" text-anchor="middle">bottom = -1</text>
+  <text class="small" transform="translate(875 320) rotate(-90)" text-anchor="middle">left = -aspect</text>
+  <text class="small" transform="translate(1128 320) rotate(90)" text-anchor="middle">right = aspect</text>
+  <text class="label" x="1000" y="475" text-anchor="middle">aspect = width / height</text>
+  <text class="tiny" x="1000" y="504" text-anchor="middle">水平边界随画布宽高比调整</text>
+
+  <text class="small" x="600" y="610" text-anchor="middle">left、right、top、bottom 定义截面，near、far 定义可见深度</text>
+</svg>

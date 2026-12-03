@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">UV 展开：三维表面到二维纹理</title>
+  <desc id="desc">左侧为带剪开缝的三维立方体，中间为摊平后的六个面，右侧为带 U 和 V 坐标的二维纹理。以前表面的 A、B、C、D 四个顶点为例，展示模型顶点与纹理 UV 坐标的对应关系</desc>
+  <defs>
+    <pattern id="uv-grid" width="52" height="52" patternUnits="userSpaceOnUse"><rect width="52" height="52" fill="#a778d8"/><rect width="26" height="26" fill="#22d3ee"/><rect x="26" y="26" width="26" height="26" fill="#22d3ee"/><path d="M52 0H0V52" fill="none" stroke="#f8fafc" stroke-width="2"/></pattern>
+    <marker id="flow-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#6d8e9c"/></marker>
+    <marker id="axis-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 8 3 0 6Z" fill="#2995a5"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 20px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 17px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:15px 'Microsoft YaHei',sans-serif;fill:#526c78}.face{stroke:#f8fafc;stroke-width:2}.flow{stroke:#6d8e9c;stroke-width:2.5;fill:none;marker-end:url(#flow-arrow)}.axis{stroke:#2995a5;stroke-width:2;marker-end:url(#axis-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="640" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">UV 展开：三维表面到二维纹理</text>
+  <text class="subtitle" x="225" y="112" text-anchor="middle">① 三维模型表面</text>
+  <text class="subtitle" x="605" y="112" text-anchor="middle">② 沿边剪开并摊平</text>
+  <text class="subtitle" x="990" y="112" text-anchor="middle">③ 对应二维纹理</text>
+
+  <!-- 三维立方体 -->
+  <path class="face" d="M125 250 L245 185 L345 235 L225 300 Z" fill="#5eead4"/>
+  <path class="face" d="M125 250 L225 300 L225 435 L125 385 Z" fill="#818cf8"/>
+  <path class="face" d="M225 300 L345 235 L345 370 L225 435 Z" fill="#d97bc8"/>
+  <path d="M225 300 V435 M245 185 L245 320 M125 250 L225 300 L345 235" fill="none" stroke="#ef6a5b" stroke-width="4" stroke-dasharray="10 7"/>
+  <text class="label" x="180" y="348" text-anchor="middle" fill="#fff">前</text>
+  <text class="label" x="285" y="340" text-anchor="middle" fill="#fff">侧</text>
+  <text class="label" x="235" y="245" text-anchor="middle">上</text>
+  <text class="small" x="225" y="485" text-anchor="middle">红色虚线表示展开时的剪开位置</text>
+
+  <path class="flow" d="M370 310 H435"/>
+  <text class="small" x="402" y="285" text-anchor="middle">展开</text>
+
+  <!-- 摊平的立方体面 -->
+  <g>
+    <rect class="face" x="545" y="155" width="100" height="100" fill="#5eead4"/>
+    <rect class="face" x="445" y="255" width="100" height="100" fill="#22d3ee"/>
+    <rect class="face" x="545" y="255" width="100" height="100" fill="#818cf8" stroke="#ef6a5b" stroke-width="4"/>
+    <rect class="face" x="645" y="255" width="100" height="100" fill="#d97bc8"/>
+    <rect class="face" x="745" y="255" width="100" height="100" fill="#f1ae62"/>
+    <rect class="face" x="545" y="355" width="100" height="100" fill="#a778d8"/>
+    <text class="label" x="595" y="211" text-anchor="middle">上</text>
+    <text class="label" x="495" y="311" text-anchor="middle" fill="#fff">左</text>
+    <text class="label" x="595" y="311" text-anchor="middle" fill="#fff">前</text>
+    <text class="label" x="695" y="311" text-anchor="middle" fill="#fff">右</text>
+    <text class="label" x="795" y="311" text-anchor="middle">后</text>
+    <text class="label" x="595" y="411" text-anchor="middle" fill="#fff">下</text>
+  </g>
+  <!-- 前表面顶点的 UV 坐标 -->
+  <g fill="#ef6a5b"><circle cx="545" cy="255" r="6"/><circle cx="645" cy="255" r="6"/><circle cx="645" cy="355" r="6"/><circle cx="545" cy="355" r="6"/></g>
+  <text class="small" x="532" y="244" text-anchor="end">A (0, 1)</text>
+  <text class="small" x="655" y="244">B (1, 1)</text>
+  <text class="small" x="655" y="378">C (1, 0)</text>
+  <text class="small" x="532" y="378" text-anchor="end">D (0, 0)</text>
+  <text class="small" x="645" y="485" text-anchor="middle">三维表面变成二维平面布局</text>
+
+  <path class="flow" d="M835 310 H875"/>
+
+  <!-- UV 纹理 -->
+  <rect x="890" y="165" width="260" height="260" fill="url(#uv-grid)" stroke="#8caab8" stroke-width="2"/>
+  <!-- 相同字母表示模型顶点与纹理位置的对应关系 -->
+  <path d="M545 255 C680 105 800 105 890 165 M645 355 C800 490 1030 490 1150 425" fill="none" stroke="#ef6a5b" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <path class="axis" d="M890 445 H1160"/>
+  <path class="axis" d="M870 425 V155"/>
+  <text class="label" x="1140" y="475">U</text>
+  <text class="label" x="845" y="170">V</text>
+  <text class="small" x="880" y="150" text-anchor="end">A (0, 1)</text>
+  <text class="small" x="1150" y="150" text-anchor="end">B (1, 1)</text>
+  <text class="small" x="1150" y="455" text-anchor="end">C (1, 0)</text>
+  <text class="small" x="880" y="455" text-anchor="end">D (0, 0)</text>
+  <g fill="#ef6a5b"><circle cx="890" cy="165" r="6"/><circle cx="1150" cy="165" r="6"/><circle cx="1150" cy="425" r="6"/><circle cx="890" cy="425" r="6"/></g>
+  <text class="small" x="1020" y="510" text-anchor="middle">相同字母表示同一个顶点的纹理位置</text>
+
+  <rect x="100" y="550" width="1000" height="55" rx="10" fill="#eaf7f8"/>
+  <text class="label" x="600" y="585" text-anchor="middle">以前表面为例：A → (0, 1)，B → (1, 1)，C → (1, 0)，D → (0, 0)</text>
+</svg>

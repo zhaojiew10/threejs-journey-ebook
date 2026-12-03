@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">高度纹理与法线纹理</title>
+  <desc id="desc">高度纹理通过移动顶点形成真实起伏并改变轮廓，法线纹理不改变顶点，只改变光照计算使用的表面方向</desc>
+  <defs>
+    <linearGradient id="height-map" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="0.5" stop-color="#fff"/><stop offset="1" stop-color="#333"/></linearGradient>
+    <linearGradient id="normal-map" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8080ff"/><stop offset="0.5" stop-color="#a080e0"/><stop offset="1" stop-color="#708fff"/></linearGradient>
+    <linearGradient id="normal-surface" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d8e9c"/><stop offset="0.25" stop-color="#c5e8ef"/><stop offset="0.5" stop-color="#52707e"/><stop offset="0.75" stop-color="#d7f2f4"/><stop offset="1" stop-color="#6d8e9c"/></linearGradient>
+    <marker id="normal-arrow" markerWidth="8" markerHeight="8" refX="6" refY="2.5" orient="auto"><path d="M0 0 7 2.5 0 5Z" fill="#d28b47"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 20px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 18px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:16px 'Microsoft YaHei',sans-serif;fill:#526c78}.normal{stroke:#d28b47;stroke-width:2.5;marker-end:url(#normal-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="620" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">高度纹理与法线纹理</text>
+
+  <rect x="45" y="90" width="535" height="465" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <rect x="620" y="90" width="535" height="465" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="312" y="135" text-anchor="middle">高度纹理：移动顶点</text>
+  <text class="subtitle" x="887" y="135" text-anchor="middle">法线纹理：改变光照</text>
+
+  <!-- 高度纹理 -->
+  <rect x="112" y="165" width="400" height="65" rx="6" fill="url(#height-map)" stroke="#8caab8" stroke-width="2"/>
+  <text class="small" x="312" y="258" text-anchor="middle">灰度值决定顶点偏移高度</text>
+  <path d="M100 385 H525" stroke="#a9c3ce" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M100 430 L100 390 L160 390 L190 320 L225 390 L280 390 L320 350 L355 390 L415 390 L460 300 L500 390 L525 390 L525 430 Z" fill="#bfe6e9" stroke="#2995a5" stroke-width="3"/>
+  <g fill="#d28b47"><circle cx="160" cy="390" r="5"/><circle cx="190" cy="320" r="5"/><circle cx="225" cy="390" r="5"/><circle cx="320" cy="350" r="5"/><circle cx="355" cy="390" r="5"/><circle cx="460" cy="300" r="5"/><circle cx="500" cy="390" r="5"/></g>
+  <text class="small" x="312" y="475" text-anchor="middle">虚线是原始平面，实线是位移后的真实轮廓</text>
+  <text class="label" x="312" y="520" text-anchor="middle">需要足够顶点与几何细分</text>
+
+  <!-- 法线纹理 -->
+  <rect x="687" y="165" width="400" height="65" rx="6" fill="url(#normal-map)" stroke="#8caab8" stroke-width="2"/>
+  <text class="small" x="887" y="258" text-anchor="middle">像素保存表面方向，而不是高度</text>
+  <rect x="675" y="365" width="425" height="70" rx="5" fill="url(#normal-surface)" stroke="#2995a5" stroke-width="3"/>
+  <path class="normal" d="M735 365 L720 315"/>
+  <path class="normal" d="M825 365 L825 300"/>
+  <path class="normal" d="M915 365 L935 315"/>
+  <path class="normal" d="M1005 365 L1030 305"/>
+  <path d="M675 450 H1100" stroke="#a9c3ce" stroke-width="2" stroke-dasharray="7 6"/>
+  <text class="small" x="887" y="485" text-anchor="middle">表面轮廓仍然平直，只有受光细节变化</text>
+  <text class="label" x="887" y="530" text-anchor="middle">不移动顶点，几何成本较低</text>
+
+  <text class="small" x="600" y="592" text-anchor="middle">判断轮廓是否真正改变，是区分位移与法线效果的直观方法</text>
+</svg>

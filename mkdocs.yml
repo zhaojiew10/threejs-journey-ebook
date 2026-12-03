@@ -55,7 +55,6 @@ extra_css:
   - stylesheets/extra.css
 
 nav:
-  - "首页": index.md
   - "第一部分 · Three.js 基础":
       - "第 1 章 WebGL 基础与学习准备": chapters/ch01.md
       - "第 2 章 开发环境与第一个 Three.js 项目": chapters/ch02.md

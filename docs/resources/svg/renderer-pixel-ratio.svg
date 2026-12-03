@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">渲染像素比与显示大小</title>
+  <desc id="desc">对比渲染像素比一和二。两种情况的 CSS 显示区域相同，但像素比一的内部渲染缓冲区分辨率较低，浏览器将其放大到相同显示区域，因此大小不变而清晰度下降</desc>
+  <defs>
+    <pattern id="grid-low" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#eaf7f8"/><path d="M40 0H0V40" fill="none" stroke="#6d8e9c" stroke-width="2"/></pattern>
+    <pattern id="grid-high" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#eaf7f8"/><path d="M20 0H0V20" fill="none" stroke="#8caab8" stroke-width="1.3"/></pattern>
+    <marker id="down-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#6d8e9c"/></marker>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.8"/></filter>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 20px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 17px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:16px 'Microsoft YaHei',sans-serif;fill:#526c78}.tiny{font:14px 'Microsoft YaHei',sans-serif;fill:#526c78}.arrow{stroke:#6d8e9c;stroke-width:2.5;fill:none;marker-end:url(#down-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="50" text-anchor="middle">渲染像素比与显示大小</text>
+
+  <rect x="40" y="80" width="540" height="500" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <rect x="620" y="80" width="540" height="500" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="310" y="120" text-anchor="middle">像素比 1：低分辨率渲染</text>
+  <text class="subtitle" x="890" y="120" text-anchor="middle">像素比 2：高分辨率渲染</text>
+
+  <!-- 内部缓冲区：相同示意尺寸，不同像素密度 -->
+  <text class="label" x="310" y="158" text-anchor="middle">内部渲染缓冲区：400 × 400</text>
+  <rect x="230" y="175" width="160" height="160" fill="url(#grid-low)" stroke="#6d8e9c" stroke-width="2"/>
+  <text class="tiny" x="310" y="358" text-anchor="middle">每个方向 4 格，细节较少</text>
+  <text class="label" x="890" y="158" text-anchor="middle">内部渲染缓冲区：800 × 800</text>
+  <rect x="810" y="175" width="160" height="160" fill="url(#grid-high)" stroke="#6d8e9c" stroke-width="2"/>
+  <text class="tiny" x="890" y="358" text-anchor="middle">每个方向 8 格，细节更多</text>
+
+  <!-- 合成到相同的 CSS 显示区域 -->
+  <path class="arrow" d="M310 375 V405"/>
+  <path class="arrow" d="M890 375 V405"/>
+  <text class="tiny" x="335" y="397">放大到相同区域</text>
+  <text class="tiny" x="915" y="397">高清晰度显示</text>
+
+  <rect x="250" y="415" width="120" height="120" rx="5" fill="#111827" stroke="#2995a5" stroke-width="3"/>
+  <circle cx="310" cy="477" r="37" fill="#86efac" filter="url(#soft)"/>
+  <rect x="830" y="415" width="120" height="120" rx="5" fill="#111827" stroke="#2995a5" stroke-width="3"/>
+  <circle cx="890" cy="477" r="37" fill="#86efac"/>
+  <text class="label" x="310" y="562" text-anchor="middle">CSS 显示区域：400 × 400（不变）</text>
+  <text class="label" x="890" y="562" text-anchor="middle">CSS 显示区域：400 × 400（不变）</text>
+
+  <text class="small" x="600" y="620" text-anchor="middle">内部像素减少 ≠ 屏幕占用减少：低分辨率结果会被放大，大小不变但可能模糊</text>
+</svg>
