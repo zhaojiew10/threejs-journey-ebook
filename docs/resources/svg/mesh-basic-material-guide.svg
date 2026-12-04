@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">MeshBasicMaterial 与通用属性</title>
+  <desc id="desc">四个面板分别展示颜色与颜色纹理、线框、整体透明与 Alpha 局部透明，以及正面背面和双面渲染</desc>
+  <defs>
+    <pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#a778d8"/><rect width="18" height="18" fill="#22d3ee"/><rect x="18" y="18" width="18" height="18" fill="#22d3ee"/></pattern>
+    <pattern id="checker" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#fff"/><rect width="12" height="12" fill="#cbd5e1"/><rect x="12" y="12" width="12" height="12" fill="#cbd5e1"/></pattern>
+    <linearGradient id="alpha-gradient"><stop offset="0" stop-color="#000"/><stop offset="0.5" stop-color="#888"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="purple-gradient"><stop offset="0" stop-color="#a778d8" stop-opacity="0"/><stop offset="0.5" stop-color="#a778d8" stop-opacity="0.5"/><stop offset="1" stop-color="#a778d8"/></linearGradient>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 19px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 16px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:14px 'Microsoft YaHei',sans-serif;fill:#526c78}.cube{stroke:#375c6d;stroke-width:2.5}.wire{stroke:#ef5b5b;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="700" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="50" text-anchor="middle">MeshBasicMaterial 与通用属性</text>
+  <text class="small" x="600" y="80" text-anchor="middle">无需场景灯光，材质属性直接决定表面显示方式</text>
+
+  <!-- color + map -->
+  <rect x="40" y="105" width="540" height="250" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="310" y="145" text-anchor="middle">color 与 map：颜色和纹理</text>
+  <rect x="85" y="180" width="115" height="115" fill="url(#map-grid)" stroke="#52707e" stroke-width="2"/>
+  <text class="small" x="142" y="323" text-anchor="middle">map 提供图案</text>
+  <path class="cube" d="M300 220 L365 185 L430 215 L365 250 Z" fill="#5eead4"/>
+  <path class="cube" d="M300 220 L365 250 L365 315 L300 285 Z" fill="#818cf8"/>
+  <path class="cube" d="M365 250 L430 215 L430 280 L365 315 Z" fill="#d97bc8"/>
+  <text class="small" x="365" y="340" text-anchor="middle">color 可统一着色或给纹理染色</text>
+
+  <!-- wireframe -->
+  <rect x="620" y="105" width="540" height="250" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="890" y="145" text-anchor="middle">wireframe：显示三角形线框</text>
+  <path class="wire" d="M790 220 L885 170 L980 215 L885 265 Z M790 220 V295 L885 345 L980 295 V215 M885 265 V345 M790 220 L885 265 L980 215 M885 170 L885 265 M790 295 L885 265 L980 295 M837 195 L932 240 L932 320 M837 245 L837 170 M790 270 L885 220 L980 265"/>
+  <text class="label" x="890" y="380" text-anchor="middle" transform="translate(0 -25)">wireframe = true</text>
+  <text class="small" x="890" y="330" text-anchor="middle">便于检查几何结构与细分</text>
+
+  <!-- opacity + alphaMap -->
+  <rect x="40" y="380" width="540" height="250" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="310" y="420" text-anchor="middle">opacity 与 alphaMap：透明度</text>
+  <rect x="75" y="450" width="140" height="105" fill="url(#checker)" stroke="#8caab8" stroke-width="2"/>
+  <rect x="75" y="450" width="140" height="105" fill="#a778d8" opacity="0.5"/>
+  <text class="small" x="145" y="582" text-anchor="middle">opacity = 0.5</text>
+  <rect x="280" y="450" width="110" height="105" fill="url(#alpha-gradient)" stroke="#8caab8" stroke-width="2"/>
+  <rect x="415" y="450" width="120" height="105" fill="url(#checker)" stroke="#8caab8" stroke-width="2"/>
+  <rect x="415" y="450" width="120" height="105" fill="url(#purple-gradient)"/>
+  <text class="small" x="335" y="582" text-anchor="middle">Alpha 灰度</text>
+  <text class="small" x="475" y="582" text-anchor="middle">局部透明</text>
+  <text class="label" x="310" y="612" text-anchor="middle">半透明混合需设置 transparent = true</text>
+
+  <!-- side -->
+  <rect x="620" y="380" width="540" height="250" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="890" y="420" text-anchor="middle">side：渲染哪一侧表面</text>
+  <path d="M730 530 L810 455 L890 530 Z" fill="#bfe6e9" stroke="#2995a5" stroke-width="3"/>
+  <path d="M985 530 L1065 455 L1145 530 Z" fill="#bfe6e9" stroke="#2995a5" stroke-width="3"/>
+  <path d="M1065 455 L1145 530 L1065 530 Z" fill="#5eead4" stroke="#2995a5" stroke-width="2"/>
+  <text class="small" x="810" y="565" text-anchor="middle">FrontSide：只看正面</text>
+  <text class="small" x="1060" y="565" text-anchor="middle">DoubleSide：两面可见</text>
+  <text class="label" x="890" y="612" text-anchor="middle">BackSide 只渲染背面，双面会增加处理成本</text>
+
+  <text class="small" x="600" y="670" text-anchor="middle">这些属性并非 MeshBasicMaterial 独有，许多 Three.js 材质都支持</text>
+</svg>

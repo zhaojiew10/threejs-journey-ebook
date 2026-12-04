@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">MeshToonMaterial 卡通色阶</title>
+  <desc id="desc">普通光照的球体呈连续明暗，MeshToonMaterial 将明暗分为亮暗两个区域，使用三像素 gradientMap 后形成三个明确色阶。NearestFilter 保留色阶之间的硬边界</desc>
+  <defs>
+    <radialGradient id="smooth-light" cx="35%" cy="28%" r="72%"><stop offset="0" stop-color="#f3e8ff"/><stop offset="0.35" stop-color="#c59be5"/><stop offset="0.7" stop-color="#79548e"/><stop offset="1" stop-color="#2b2334"/></radialGradient>
+    <clipPath id="two-tone-clip"><circle cx="600" cy="275" r="105"/></clipPath>
+    <clipPath id="three-tone-clip"><circle cx="985" cy="275" r="105"/></clipPath>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 19px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 16px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:15px 'Microsoft YaHei',sans-serif;fill:#526c78}
+    </style>
+  </defs>
+  <rect width="1200" height="640" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">MeshToonMaterial：把连续明暗分成有限色阶</text>
+
+  <rect x="40" y="95" width="350" height="420" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <rect x="425" y="95" width="350" height="420" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <rect x="810" y="95" width="350" height="420" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="215" y="140" text-anchor="middle">普通光照：连续过渡</text>
+  <text class="subtitle" x="600" y="140" text-anchor="middle">默认：亮部与暗部</text>
+  <text class="subtitle" x="985" y="140" text-anchor="middle">gradientMap：三个色阶</text>
+
+  <!-- 连续光照 -->
+  <circle cx="215" cy="275" r="105" fill="url(#smooth-light)"/>
+  <rect x="100" y="415" width="230" height="24" rx="4" fill="url(#smooth-light)"/>
+  <text class="small" x="215" y="475" text-anchor="middle">亮度平滑变化，没有明显分界</text>
+
+  <!-- 两档色阶 -->
+  <circle cx="600" cy="275" r="105" fill="#3b2b48"/>
+  <g clip-path="url(#two-tone-clip)">
+    <rect x="490" y="165" width="220" height="110" fill="#d8b0ed"/>
+  </g>
+  <circle cx="600" cy="275" r="105" fill="none" stroke="#79548e" stroke-width="2"/>
+  <rect x="485" y="415" width="115" height="24" fill="#d8b0ed"/>
+  <rect x="600" y="415" width="115" height="24" fill="#3b2b48"/>
+  <text class="small" x="600" y="475" text-anchor="middle">同一光照被归纳为两个明确区域</text>
+
+  <!-- 三档色阶 -->
+  <circle cx="985" cy="275" r="105" fill="#3b2b48"/>
+  <g clip-path="url(#three-tone-clip)">
+    <rect x="875" y="165" width="220" height="72" fill="#ead7f4"/>
+    <rect x="875" y="237" width="220" height="73" fill="#a778c2"/>
+  </g>
+  <circle cx="985" cy="275" r="105" fill="none" stroke="#79548e" stroke-width="2"/>
+  <rect x="870" y="415" width="77" height="24" fill="#ead7f4"/>
+  <rect x="947" y="415" width="76" height="24" fill="#a778c2"/>
+  <rect x="1023" y="415" width="77" height="24" fill="#3b2b48"/>
+  <text class="small" x="985" y="475" text-anchor="middle">3×1 像素渐变图提供三个独立阶段</text>
+
+  <rect x="65" y="550" width="1070" height="60" rx="10" fill="#eaf7f8"/>
+  <text class="label" x="600" y="578" text-anchor="middle">NearestFilter 保留硬边界；LinearFilter 会混合相邻色阶</text>
+  <text class="small" x="600" y="602" text-anchor="middle">此配置不再需要 mipmap，因此设置 generateMipmaps = false</text>
+</svg>

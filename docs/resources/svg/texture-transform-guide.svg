@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
+  <title id="title">纹理重复、偏移与旋转</title>
+  <desc id="desc">三栏对比纹理变换：repeat 让图案在 U 和 V 方向重复平铺，offset 移动采样位置，rotation 围绕 center 旋转纹理。这些操作不会移动模型顶点</desc>
+  <defs>
+    <pattern id="tile-repeat" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#a778d8"/><rect width="28" height="28" fill="#22d3ee"/><rect x="28" y="28" width="28" height="28" fill="#22d3ee"/><path d="M56 0H0V56" fill="none" stroke="#f8fafc" stroke-width="2"/></pattern>
+    <pattern id="tile-offset" width="70" height="70" patternUnits="userSpaceOnUse"><rect width="70" height="70" fill="#a778d8"/><rect width="35" height="35" fill="#5eead4"/><rect x="35" y="35" width="35" height="35" fill="#5eead4"/><path d="M70 0H0V70" fill="none" stroke="#f8fafc" stroke-width="2"/></pattern>
+    <pattern id="tile-rotate" width="64" height="64" patternUnits="userSpaceOnUse"><rect width="64" height="64" fill="#818cf8"/><rect width="32" height="32" fill="#22d3ee"/><rect x="32" y="32" width="32" height="32" fill="#22d3ee"/><path d="M64 0H0V64" fill="none" stroke="#f8fafc" stroke-width="2"/></pattern>
+    <marker id="offset-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#d28b47"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 20px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 17px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:15px 'Microsoft YaHei',sans-serif;fill:#526c78}
+    </style>
+  </defs>
+  <rect width="1200" height="610" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">纹理重复、偏移与旋转</text>
+
+  <!-- Repeat -->
+  <rect x="40" y="90" width="350" height="430" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="215" y="135" text-anchor="middle">重复 Repeat</text>
+  <rect x="105" y="180" width="220" height="220" fill="url(#tile-repeat)" stroke="#8caab8" stroke-width="2"/>
+  <text class="label" x="215" y="440" text-anchor="middle">repeat.set(2, 2)</text>
+  <text class="small" x="215" y="475" text-anchor="middle">图案沿 U、V 方向平铺</text>
+
+  <!-- Offset -->
+  <rect x="425" y="90" width="350" height="430" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="600" y="135" text-anchor="middle">偏移 Offset</text>
+  <rect x="500" y="205" width="170" height="170" fill="none" stroke="#a9c3ce" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <rect x="535" y="170" width="170" height="170" fill="url(#tile-offset)" stroke="#8caab8" stroke-width="2"/>
+  <path d="M490 400 L550 345" stroke="#d28b47" stroke-width="3" marker-end="url(#offset-arrow)"/>
+  <text class="small" x="485" y="430">原始位置</text>
+  <text class="label" x="600" y="460" text-anchor="middle">offset.set(0.25, 0.25)</text>
+  <text class="small" x="600" y="492" text-anchor="middle">移动纹理的采样位置</text>
+
+  <!-- Rotation -->
+  <rect x="810" y="90" width="350" height="430" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="985" y="135" text-anchor="middle">旋转 Rotation</text>
+  <rect x="905" y="205" width="160" height="160" fill="none" stroke="#a9c3ce" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <rect x="905" y="205" width="160" height="160" fill="url(#tile-rotate)" stroke="#8caab8" stroke-width="2" transform="rotate(45 985 285)"/>
+  <circle cx="985" cy="285" r="7" fill="#ef6a5b"/>
+  <text class="small" x="1005" y="275">center</text>
+  <text class="label" x="985" y="440" text-anchor="middle">rotation = Math.PI / 4</text>
+  <text class="small" x="985" y="475" text-anchor="middle">围绕 center 旋转纹理</text>
+
+  <rect x="100" y="550" width="1000" height="42" rx="10" fill="#eaf7f8"/>
+  <text class="label" x="600" y="578" text-anchor="middle">这些操作改变纹理采样，不会移动网格或修改顶点坐标</text>
+</svg>

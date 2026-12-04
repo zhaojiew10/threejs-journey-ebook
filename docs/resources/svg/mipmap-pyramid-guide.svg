@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
+  <title id="title">Mipmap 纹理金字塔</title>
+  <desc id="desc">原始纹理从 256 乘 256 逐级减半为 128、64、32、16 和 8。相机近处使用高分辨率层级，远处使用低分辨率层级</desc>
+  <defs>
+    <pattern id="mip-grid" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#a778d8"/><rect width="20" height="20" fill="#22d3ee"/><rect x="20" y="20" width="20" height="20" fill="#22d3ee"/><path d="M40 0H0V40" fill="none" stroke="#f8fafc" stroke-width="2"/></pattern>
+    <marker id="flow-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 8 3 0 6Z" fill="#6d8e9c"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 19px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 17px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:15px 'Microsoft YaHei',sans-serif;fill:#526c78}.flow{stroke:#6d8e9c;stroke-width:2;fill:none;marker-end:url(#flow-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="610" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">Mipmap：预先生成逐级减半的纹理</text>
+
+  <!-- 纹理金字塔 -->
+  <rect x="70" y="120" width="220" height="220" fill="url(#mip-grid)" stroke="#52707e" stroke-width="3"/>
+  <rect x="385" y="155" width="180" height="180" fill="url(#mip-grid)" stroke="#52707e" stroke-width="3"/>
+  <rect x="660" y="185" width="140" height="140" fill="url(#mip-grid)" stroke="#52707e" stroke-width="3"/>
+  <rect x="880" y="210" width="105" height="105" fill="url(#mip-grid)" stroke="#52707e" stroke-width="3"/>
+  <rect x="1050" y="230" width="75" height="75" fill="url(#mip-grid)" stroke="#52707e" stroke-width="3"/>
+  <path class="flow" d="M305 245 H365"/>
+  <path class="flow" d="M580 245 H640"/>
+  <path class="flow" d="M815 255 H860"/>
+  <path class="flow" d="M1000 265 H1035"/>
+  <text class="small" x="335" y="225" text-anchor="middle">减半</text>
+  <text class="small" x="610" y="225" text-anchor="middle">减半</text>
+  <text class="label" x="180" y="375" text-anchor="middle">256 × 256</text>
+  <text class="label" x="475" y="375" text-anchor="middle">128 × 128</text>
+  <text class="label" x="730" y="375" text-anchor="middle">64 × 64</text>
+  <text class="label" x="932" y="375" text-anchor="middle">32 × 32</text>
+  <text class="label" x="1087" y="375" text-anchor="middle">16 × 16</text>
+  <text class="small" x="180" y="405" text-anchor="middle">层级 0（原图）</text>
+  <text class="small" x="475" y="405" text-anchor="middle">层级 1</text>
+  <text class="small" x="730" y="405" text-anchor="middle">层级 2</text>
+  <text class="small" x="932" y="405" text-anchor="middle">继续生成…</text>
+
+  <!-- 距离与层级选择 -->
+  <rect x="70" y="450" width="1060" height="105" rx="12" fill="#eaf7f8"/>
+  <text class="subtitle" x="225" y="490" text-anchor="middle">近处：物体占屏幕较大</text>
+  <text class="subtitle" x="600" y="490" text-anchor="middle">中距离</text>
+  <text class="subtitle" x="975" y="490" text-anchor="middle">远处：物体占屏幕较小</text>
+  <text class="small" x="225" y="528" text-anchor="middle">优先使用高分辨率层级</text>
+  <text class="small" x="600" y="528" text-anchor="middle">选择中间层级</text>
+  <text class="small" x="975" y="528" text-anchor="middle">使用较低分辨率，减少闪烁</text>
+  <text class="small" x="600" y="585" text-anchor="middle">GPU 根据表面覆盖的屏幕像素选择合适层级，而不是始终读取原图</text>
+</svg>

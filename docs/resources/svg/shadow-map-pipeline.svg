@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">阴影贴图的两个阶段</title>
+  <desc id="desc">第一阶段从光源视角渲染场景深度并生成阴影贴图，第二阶段主相机渲染时，将片段在光源空间中的深度与阴影贴图记录值比较，从而形成阴影</desc>
+  <defs>
+    <linearGradient id="depth-map" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="0.55" stop-color="#777"/><stop offset="1" stop-color="#111"/></linearGradient>
+    <radialGradient id="sphere-light" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ead7f4"/><stop offset="0.5" stop-color="#a778d8"/><stop offset="1" stop-color="#4a3060"/></radialGradient>
+    <radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity="0.75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <marker id="flow-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#6d8e9c"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 19px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 16px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:14px 'Microsoft YaHei',sans-serif;fill:#526c78}.flow{stroke:#6d8e9c;stroke-width:2.5;fill:none;marker-end:url(#flow-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">阴影贴图的两个阶段</text>
+
+  <!-- 阶段一：光源视角 -->
+  <rect x="35" y="95" width="340" height="450" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="205" y="140" text-anchor="middle">① 从光源视角渲染</text>
+  <circle cx="110" cy="205" r="24" fill="#ffd166" stroke="#d28b47" stroke-width="3"/>
+  <path d="M110 165V145 M70 205H50 M82 177L68 163 M138 177L152 163" stroke="#d28b47" stroke-width="4"/>
+  <path d="M133 220 L245 300 M125 229 L190 340 M141 207 L280 240" stroke="#d28b47" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <circle cx="230" cy="315" r="58" fill="url(#sphere-light)"/>
+  <path d="M85 405 L290 355 L345 405 L140 465 Z" fill="#9fb4c0" stroke="#52707e" stroke-width="2"/>
+  <ellipse cx="245" cy="408" rx="75" ry="30" fill="url(#shadow)"/>
+  <text class="label" x="205" y="495" text-anchor="middle">只记录每个像素的深度</text>
+  <text class="small" x="205" y="522" text-anchor="middle">光源看到的位置决定是否被遮挡</text>
+
+  <path class="flow" d="M385 320 H440"/>
+
+  <!-- 阴影贴图 -->
+  <rect x="450" y="180" width="240" height="240" rx="8" fill="url(#depth-map)" stroke="#52707e" stroke-width="3"/>
+  <circle cx="570" cy="285" r="55" fill="#222" opacity="0.75"/>
+  <path d="M450 420 L690 180 M450 180 L690 420" stroke="#fff" stroke-width="1" opacity="0.25"/>
+  <text class="subtitle" x="570" y="140" text-anchor="middle">② 生成阴影贴图</text>
+  <text class="label" x="570" y="460" text-anchor="middle">Depth / Shadow Map</text>
+  <text class="small" x="570" y="490" text-anchor="middle">保存光源视角下最近的深度值</text>
+
+  <path class="flow" d="M705 320 H760"/>
+
+  <!-- 阶段二：主相机 -->
+  <rect x="770" y="95" width="395" height="450" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="968" y="140" text-anchor="middle">③ 主相机渲染并比较深度</text>
+  <circle cx="955" cy="285" r="62" fill="url(#sphere-light)"/>
+  <path d="M820 425 L1040 360 L1130 425 L910 495 Z" fill="#9fb4c0" stroke="#52707e" stroke-width="2"/>
+  <ellipse cx="995" cy="425" rx="105" ry="38" fill="url(#shadow)"/>
+  <path d="M955 230 V190 M955 190 L1040 150" stroke="#2995a5" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text class="small" x="1045" y="155">采样阴影贴图</text>
+  <text class="label" x="968" y="512" text-anchor="middle">片段深度 &gt; 贴图深度 → 阴影</text>
+  <text class="small" x="968" y="537" text-anchor="middle">相等或更近 → 受光</text>
+
+  <rect x="80" y="565" width="1040" height="65" rx="10" fill="#eaf7f8"/>
+  <text class="label" x="600" y="592" text-anchor="middle">比较的是光源空间深度，而不是片段到主相机的距离</text>
+  <text class="small" x="600" y="618" text-anchor="middle">castShadow 决定谁投射阴影，receiveShadow 决定谁接收阴影</text>
+</svg>

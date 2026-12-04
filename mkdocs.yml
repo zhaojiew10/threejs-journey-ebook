@@ -56,13 +56,13 @@ extra_css:
 
 nav:
   - "第一部分 · Three.js 基础":
-      - "第 1 章 WebGL 基础与学习准备": chapters/ch01.md
+      - "第 1 章 WebGL 基础与学习准备": index.md
       - "第 2 章 开发环境与第一个 Three.js 项目": chapters/ch02.md
       - "第 3 章 对象变换与动画": chapters/ch03.md
       - "第 4 章 相机与画布适配": chapters/ch04.md
       - "第 5 章 几何体与调试界面": chapters/ch05.md
-      - "第 6 章 纹理": chapters/ch06.md
-      - "第 7 章 材质": chapters/ch07.md
+      - "第 6 章 材质基础": chapters/ch06.md
+      - "第 7 章 纹理与材质进阶": chapters/ch07.md
       - "第 8 章 3D 文本与项目部署": chapters/ch08.md
   - "第二部分 · 经典渲染技术":
       - "第 9 章 灯光与阴影": chapters/ch09.md

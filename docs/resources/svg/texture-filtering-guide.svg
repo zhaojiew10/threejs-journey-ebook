@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Nearest 与 Linear 纹理过滤</title>
+  <desc id="desc">同一张低分辨率纹理放大时，NearestFilter 保留明显像素块，LinearFilter 混合相邻纹素形成平滑过渡。minFilter 处理缩小，magFilter 处理放大</desc>
+  <defs>
+    <pattern id="source-grid" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#a778d8"/><rect width="15" height="15" fill="#22d3ee"/><rect x="15" y="15" width="15" height="15" fill="#22d3ee"/></pattern>
+    <pattern id="nearest-grid" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#a778d8"/><rect width="30" height="30" fill="#22d3ee"/><rect x="30" y="30" width="30" height="30" fill="#22d3ee"/></pattern>
+    <filter id="linear-smooth" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
+    <marker id="flow-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 8 3 0 6Z" fill="#6d8e9c"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 20px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 17px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:15px 'Microsoft YaHei',sans-serif;fill:#526c78}.flow{stroke:#6d8e9c;stroke-width:2.5;fill:none;marker-end:url(#flow-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="640" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">同一张纹理放大后的过滤差异</text>
+
+  <rect x="40" y="90" width="540" height="445" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <rect x="620" y="90" width="540" height="445" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="310" y="135" text-anchor="middle">NearestFilter：最近邻采样</text>
+  <text class="subtitle" x="890" y="135" text-anchor="middle">LinearFilter：线性混合</text>
+
+  <!-- 原始小纹理 -->
+  <rect x="75" y="210" width="120" height="120" fill="url(#source-grid)" stroke="#52707e" stroke-width="2"/>
+  <text class="small" x="135" y="360" text-anchor="middle">原始低分辨率纹理</text>
+  <path class="flow" d="M215 270 H270"/>
+  <rect x="290" y="150" width="240" height="240" fill="url(#nearest-grid)" stroke="#52707e" stroke-width="2"/>
+  <text class="label" x="410" y="430" text-anchor="middle">保留明显像素块</text>
+  <text class="small" x="410" y="462" text-anchor="middle">边缘锐利，适合像素画</text>
+
+  <rect x="655" y="210" width="120" height="120" fill="url(#source-grid)" stroke="#52707e" stroke-width="2"/>
+  <text class="small" x="715" y="360" text-anchor="middle">同一张原始纹理</text>
+  <path class="flow" d="M795 270 H850"/>
+  <rect x="870" y="150" width="240" height="240" fill="url(#nearest-grid)"/>
+  <rect x="870" y="150" width="240" height="240" fill="url(#nearest-grid)" filter="url(#linear-smooth)"/>
+  <rect x="870" y="150" width="240" height="240" fill="none" stroke="#52707e" stroke-width="2"/>
+  <text class="label" x="990" y="430" text-anchor="middle">相邻颜色平滑过渡</text>
+  <text class="small" x="990" y="462" text-anchor="middle">减少块状感，但细节会变柔和</text>
+
+  <rect x="65" y="560" width="1070" height="55" rx="10" fill="#eaf7f8"/>
+  <text class="label" x="600" y="595" text-anchor="middle">minFilter 负责纹理缩小，magFilter 负责纹理放大；远处采样还需结合 mipmap</text>
+</svg>
