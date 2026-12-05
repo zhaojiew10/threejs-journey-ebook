@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>逐顶点正弦波动画</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <section class="panel">
+      <p class="eyebrow">VERTEX ANIMATION</p>
+      <h1>逐顶点正弦波</h1>
+      <p>5,000 个粒子 · 每帧更新 position 属性</p>
+      <code>y = sin(elapsedTime + x) × 0.5</code>
+    </section>
+    <p class="hint">左键旋转 · 右键平移 · 滚轮缩放</p>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

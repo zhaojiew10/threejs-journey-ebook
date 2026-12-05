@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #050508; font-family: Inter, "Microsoft YaHei", system-ui, sans-serif; }
+#scene { display: block; width: 100%; height: 100%; }
+.panel { position: fixed; top: 24px; left: 24px; padding: 17px 19px; color: #cbd5e1; background: #0b1220e8; border: 1px solid #2d3142; border-radius: 10px; pointer-events: none; }
+.panel h1 { margin: 4px 0 9px; color: #f1f5f9; font-size: 23px; }
+.panel p { margin: 0; color: #94a3b8; font-size: 12px; }
+.panel .eyebrow { margin-bottom: 2px; color: #fb923c; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.panel #stats { margin-top: 12px; color: #fdba74; }
+.hint { position: fixed; right: 24px; bottom: 18px; margin: 0; color: #94a3b8; font-size: 12px; pointer-events: none; }
+.lil-gui { --background-color: #0b1220; --title-background-color: #111c2e; --widget-color: #263449; --text-color: #e2e8f0; --name-width: 42%; }
+@media (max-width: 700px) { .panel { top: 16px; left: 16px; } .panel p:not(.eyebrow):not(#stats) { display: none; } .hint { display: none; } }

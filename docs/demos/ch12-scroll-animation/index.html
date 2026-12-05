@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>滚动驱动动画</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+          "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <main>
+      <section class="section" id="section-1">
+        <div class="content">
+          <p class="kicker">01 / WEBGL BACKGROUND</p>
+          <h1>滚动，驱动<br />三维世界</h1>
+          <p>将 Three.js 场景作为网页背景，让每一次滚动都转化为相机在三维空间中的移动。</p>
+          <span class="scroll-hint">向下滚动开始探索 ↓</span>
+        </div>
+      </section>
+
+      <section class="section" id="section-2">
+        <div class="content">
+          <p class="kicker">02 / SCROLL &amp; PARALLAX</p>
+          <h2>页面滚动成为<br />动画时间轴</h2>
+          <p>滚动距离精确映射为相机的垂直位移。移动光标，还可以观察平滑的视差跟随效果。</p>
+          <span class="tag">scrollY → camera.position.y</span>
+        </div>
+      </section>
+
+      <section class="section" id="section-3">
+        <div class="content">
+          <p class="kicker">03 / TRIGGERED ANIMATION</p>
+          <h2>进入分区，<br />触发动画</h2>
+          <p>每当进入新分区，GSAP 会为对应几何体触发额外旋转，与持续旋转和粒子背景自然叠加。</p>
+          <span class="tag">GSAP · power2.inOut</span>
+        </div>
+      </section>
+    </main>
+
+    <nav class="progress" aria-label="分区导航">
+      <a class="active" href="#section-1" aria-label="第一分区"></a>
+      <a href="#section-2" aria-label="第二分区"></a>
+      <a href="#section-3" aria-label="第三分区"></a>
+    </nav>
+    <p id="section-indicator">01 / 03</p>
+    <p class="mouse-hint">移动光标体验视差</p>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

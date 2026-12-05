@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>银河生成器</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+          "lil-gui": "https://cdn.jsdelivr.net/npm/lil-gui@0.21.0/dist/lil-gui.esm.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <section class="panel">
+      <p class="eyebrow">GALAXY GENERATOR</p>
+      <h1>银河生成器</h1>
+      <p>参数化旋臂 · 径向颜色渐变 · 加法混合</p>
+      <p id="stats">100,000 个粒子 · 3 条旋臂</p>
+    </section>
+    <p class="hint">左键旋转 · 右键平移 · 滚轮缩放 · 右侧调整参数</p>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

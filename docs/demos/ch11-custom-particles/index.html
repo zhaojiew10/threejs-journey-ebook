@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>自定义粒子几何体</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <section class="panel" aria-label="示例信息">
+      <p class="eyebrow">BUFFERGEOMETRY</p>
+      <h1>自定义粒子几何体</h1>
+      <p><strong>5,000</strong> 个粒子 · <strong>10 × 10 × 10</strong> 随机空间</p>
+      <button id="regenerate" type="button">重新生成粒子</button>
+    </section>
+    <p class="hint">左键旋转 · 右键平移 · 滚轮缩放</p>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

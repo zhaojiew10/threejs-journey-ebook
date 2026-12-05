@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>粒子纹理与透明处理</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <section class="panel">
+      <p class="eyebrow">POINTSMATERIAL</p>
+      <h1>粒子纹理与透明处理</h1>
+      <p>相同几何体与粒子尺寸，仅改变右侧材质</p>
+    </section>
+    <section class="controls">
+      <label for="depth-mode">右侧透明处理</label>
+      <select id="depth-mode">
+        <option value="depthWrite">depthWrite = false</option>
+        <option value="default">默认深度设置</option>
+        <option value="alphaTest">alphaTest = 0.2</option>
+        <option value="depthTest">depthTest = false</option>
+      </select>
+      <p id="mode-description">保留深度测试，但不写入粒子深度</p>
+    </section>
+    <p class="comparison-label left">未设置 map · 方形点图元</p>
+    <p class="comparison-label right">圆形纹理 · 透明边缘</p>
+    <p class="hint">左键旋转 · 右键平移 · 滚轮缩放</p>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

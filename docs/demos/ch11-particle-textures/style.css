@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #05070d; font-family: Inter, "Microsoft YaHei", system-ui, sans-serif; }
+#scene { display: block; width: 100%; height: 100%; }
+.panel, .controls { position: fixed; top: 24px; padding: 17px 19px; color: #cbd5e1; background: #0b1220e8; border: 1px solid #24364a; border-radius: 10px; }
+.panel { left: 24px; }
+.panel h1 { margin: 4px 0 9px; color: #f1f5f9; font-size: 23px; }
+.panel p { margin: 0; color: #94a3b8; font-size: 12px; }
+.panel .eyebrow { color: #67e8f9; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.controls { right: 24px; width: 260px; }
+.controls label { display: block; margin-bottom: 9px; color: #e2e8f0; font-size: 12px; }
+.controls select { width: 100%; padding: 8px; color: #dff7ff; background: #164e63; border: 1px solid #0e7490; border-radius: 6px; cursor: pointer; }
+.controls p { min-height: 32px; margin: 10px 0 0; color: #94a3b8; font-size: 11px; line-height: 1.5; }
+.comparison-label { position: fixed; bottom: 65px; margin: 0; padding: 8px 13px; color: #cbd5e1; background: #0b1220d9; border: 1px solid #24364a; border-radius: 6px; font-size: 13px; transform: translateX(-50%); pointer-events: none; }
+.comparison-label.left { left: 32%; }
+.comparison-label.right { left: 68%; }
+.hint { position: fixed; right: 24px; bottom: 18px; margin: 0; color: #94a3b8; font-size: 12px; pointer-events: none; }
+@media (max-width: 800px) { .controls { top: auto; right: 16px; bottom: 45px; } .panel { top: 16px; left: 16px; } .comparison-label { display: none; } }
