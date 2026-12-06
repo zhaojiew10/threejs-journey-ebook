@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0b1018; font-family: Inter, "Microsoft YaHei", system-ui, sans-serif; }
+#scene { display: block; width: 100%; height: 100%; }
+.panel, .controls { position: fixed; top: 24px; padding: 17px 19px; color: #cbd5e1; background: #0b1220ed; border: 1px solid #24364a; border-radius: 10px; }
+.panel { left: 24px; }
+.panel h1 { margin: 4px 0 12px; color: #f1f5f9; font-size: 23px; }
+.panel p { margin: 0; }
+.panel .eyebrow { margin-bottom: 2px; color: #38bdf8; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.panel code { display: block; margin-bottom: 12px; color: #a5f3fc; font-size: 12px; }
+#status { max-width: 290px; color: #94a3b8; font-size: 12px; line-height: 1.6; }
+.controls { right: 24px; width: 275px; }
+button { margin: 0 6px 14px 0; padding: 8px 13px; color: #082f49; background: #38bdf8; border: 1px solid #38bdf8; border-radius: 6px; cursor: pointer; }
+button.secondary { color: #cbd5e1; background: #1e293b; border-color: #475569; }
+button.force { color: #431407; background: #fb923c; border-color: #fb923c; }
+.slider-row { margin: 2px 0 13px; }
+.slider-row label { display: flex; justify-content: space-between; margin-bottom: 5px; color: #94a3b8; font-size: 12px; }
+.slider-row output { color: #7dd3fc; font-family: ui-monospace, monospace; }
+.slider-row input { width: 100%; accent-color: #38bdf8; cursor: pointer; }
+dl { margin: 0; }
+dl div { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #24364a; font-size: 12px; }
+dt { color: #94a3b8; }
+dd { margin: 0; color: #7dd3fc; font-family: ui-monospace, monospace; }
+.warning { position: fixed; bottom: 48px; left: 50%; margin: 0; padding: 8px 13px; color: #cbd5e1; background: #0b1220df; border: 1px solid #475569; border-radius: 6px; font-size: 12px; text-align: center; transform: translateX(-50%); pointer-events: none; }
+.warning .green { color: #6ee7b7; }
+.warning .orange { color: #fdba74; }
+.hint { position: fixed; right: 24px; bottom: 18px; margin: 0; color: #94a3b8; font-size: 12px; pointer-events: none; }
+@media (max-width: 700px) { .panel { top: 16px; left: 16px; } .controls { top: auto; right: 16px; bottom: 40px; } .warning, .hint { display: none; } }

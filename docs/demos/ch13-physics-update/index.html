@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cannon.js 更新与旋转同步</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+          "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <section class="panel">
+      <p class="eyebrow">CANNON-ES</p>
+      <h1>更新与旋转同步</h1>
+      <code>world.step(1 / 60, deltaTime, 3)</code>
+      <p id="status">点击开始，观察碰撞、弹跳与旋转同步</p>
+    </section>
+    <section class="controls">
+      <button id="toggle" type="button">开始模拟</button>
+      <button id="reset" class="secondary" type="button">重置场景</button>
+      <button id="apply-force" class="force" type="button">对球体施加力</button>
+      <div class="slider-row">
+        <label for="restitution">恢复系数 <output id="restitution-value">0.70</output></label>
+        <input id="restitution" type="range" min="0" max="0.95" step="0.05" value="0.7" />
+      </div>
+      <div class="slider-row">
+        <label for="friction">摩擦系数 <output id="friction-value">0.10</output></label>
+        <input id="friction" type="range" min="0" max="1" step="0.05" value="0.1" />
+      </div>
+      <dl>
+        <div><dt>Cannon 刚体 Y</dt><dd id="body-y">3.000</dd></div>
+        <div><dt>Three.js 网格 Y</dt><dd id="mesh-y">3.000</dd></div>
+        <div><dt>world.step 调用</dt><dd id="step-count">0</dd></div>
+        <div><dt>碰撞次数</dt><dd id="collision-count">0</dd></div>
+      </dl>
+    </section>
+    <p class="warning"><span class="green">绿色箱体：同步旋转</span> · <span class="orange">橙色箱体：仅同步位置</span>，可观察视觉穿插</p>
+    <p class="hint">左键旋转 · 右键平移 · 滚轮缩放</p>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

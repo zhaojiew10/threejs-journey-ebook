@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>glTF 模型动画处理</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <section class="panel">
+      <p class="eyebrow">GLTF ANIMATION</p>
+      <h1>模型动画处理</h1>
+      <code>AnimationMixer · clipAction · crossFade</code>
+      <p id="clip-info">正在加载 Fox.glb…</p>
+    </section>
+    <section class="controls">
+      <p class="control-title">动画片段</p>
+      <div class="animation-buttons">
+        <button class="active" data-clip="Survey" type="button">Survey · 观察</button>
+        <button data-clip="Walk" type="button">Walk · 行走</button>
+        <button data-clip="Run" type="button">Run · 奔跑</button>
+      </div>
+      <button id="toggle" class="play" type="button">暂停动画</button>
+      <div class="slider-row">
+        <label for="speed">播放速度 <output id="speed-value">1.0×</output></label>
+        <input id="speed" type="range" min="0.2" max="2" step="0.1" value="1" />
+      </div>
+      <p class="note">切换片段时使用 0.35 秒平滑过渡</p>
+    </section>
+    <p class="hint">左键旋转 · 右键平移 · 滚轮缩放</p>
+    <a class="credit" href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox" target="_blank" rel="noopener">Fox：PixelMannen · 动画：tomkranis · CC BY 4.0</a>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
