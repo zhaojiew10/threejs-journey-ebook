@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>环境贴图与写实渲染</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../shared/vendor/three/build/three.module.min.js",
+          "three/addons/": "../shared/vendor/three/examples/jsm/",
+          "lil-gui": "../shared/vendor/lil-gui/lil-gui.esm.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <section class="panel">
+      <p class="eyebrow">REALISTIC RENDERING</p>
+      <h1>环境贴图与写实渲染</h1>
+      <p>FlightHelmet · HDRI · ACES Filmic</p>
+      <p id="status">正在加载模型与环境贴图…</p>
+    </section>
+    <p class="hint">左键旋转 · 右键平移 · 滚轮缩放</p>
+    <a class="credit" href="https://polyhaven.com/a/studio_small_09" target="_blank" rel="noopener">HDRI：Studio Small 09 · Poly Haven · CC0</a>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

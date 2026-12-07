@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 720" role="img" aria-labelledby="title desc">
+  <title id="title">立方体贴图与等距柱状投影对比</title>
+  <desc id="desc">左侧将六个正方形面展开为立方体贴图，右侧将二维全景图中的经纬度映射到球面方向，展示两种环境贴图表示完整方向空间的方式</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="0.55" stop-color="#bae6fd"/>
+      <stop offset="0.56" stop-color="#bbf7d0"/>
+      <stop offset="1" stop-color="#4d7c59"/>
+    </linearGradient>
+    <linearGradient id="sphere-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="0.58" stop-color="#dbeafe"/>
+      <stop offset="0.6" stop-color="#86c98d"/>
+      <stop offset="1" stop-color="#416b4a"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0 0 9 3.5 0 7Z" fill="#668394"/>
+    </marker>
+    <style>
+      .title{font:700 27px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 21px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 16px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:14px 'Microsoft YaHei',sans-serif;fill:#526c78}.tiny{font:12px 'Microsoft YaHei',sans-serif;fill:#526c78}.face{stroke:#fff;stroke-width:2}.grid{stroke:#fff;stroke-opacity:.48;stroke-width:1}.flow{fill:none;stroke:#668394;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+
+  <rect width="1400" height="720" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="700" y="52" text-anchor="middle">同一个 360° 环境，两种贴图组织方式</text>
+
+  <rect x="40" y="90" width="640" height="535" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <rect x="720" y="90" width="640" height="535" rx="16" fill="#fff" stroke="#d5e2e8" stroke-width="2"/>
+  <text class="subtitle" x="360" y="135" text-anchor="middle">立方体贴图（Cube Map）</text>
+  <text class="subtitle" x="1040" y="135" text-anchor="middle">等距柱状投影（Equirectangular）</text>
+
+  <!-- 左：六面展开图 -->
+  <g>
+    <rect class="face" x="190" y="160" width="70" height="70" fill="#7dd3fc"/>
+    <text class="label" x="225" y="202" text-anchor="middle">+Y</text>
+    <rect class="face" x="120" y="230" width="70" height="70" fill="#c4b5fd"/>
+    <text class="label" x="155" y="272" text-anchor="middle">−X</text>
+    <rect class="face" x="190" y="230" width="70" height="70" fill="#fda4af"/>
+    <text class="label" x="225" y="272" text-anchor="middle">+Z</text>
+    <rect class="face" x="260" y="230" width="70" height="70" fill="#fdba74"/>
+    <text class="label" x="295" y="272" text-anchor="middle">+X</text>
+    <rect class="face" x="330" y="230" width="70" height="70" fill="#86efac"/>
+    <text class="label" x="365" y="272" text-anchor="middle">−Z</text>
+    <rect class="face" x="190" y="300" width="70" height="70" fill="#67e8f9"/>
+    <text class="label" x="225" y="342" text-anchor="middle">−Y</text>
+    <text class="small" x="260" y="405" text-anchor="middle">6 张正方形面图</text>
+    <text class="tiny" x="260" y="432" text-anchor="middle">px · nx · py · ny · pz · nz</text>
+  </g>
+
+  <path class="flow" d="M410 275 H466"/>
+  <text class="tiny" x="438" y="255" text-anchor="middle">折叠</text>
+
+  <!-- 左：立方体与采样方向 -->
+  <g>
+    <polygon points="535,220 615,266 535,312 455,266" fill="#7dd3fc" stroke="#52707e" stroke-width="2"/>
+    <polygon points="455,266 535,312 535,414 455,368" fill="#c4b5fd" stroke="#52707e" stroke-width="2"/>
+    <polygon points="535,312 615,266 615,368 535,414" fill="#fdba74" stroke="#52707e" stroke-width="2"/>
+    <circle cx="535" cy="318" r="6" fill="#173444"/>
+    <path class="flow" d="M535 318 V249"/>
+    <path class="flow" d="M535 318 L580 342"/>
+    <path class="flow" d="M535 318 L490 343"/>
+    <text class="tiny" x="550" y="243">+Y</text>
+    <text class="tiny" x="585" y="352">+X</text>
+    <text class="tiny" x="465" y="354">−X</text>
+    <text class="small" x="535" y="458" text-anchor="middle">按方向采样对应面</text>
+  </g>
+  <rect x="85" y="500" width="550" height="80" rx="10" fill="#edf5f8"/>
+  <text class="label" x="360" y="535" text-anchor="middle">环境被拆成立方体的 6 个面</text>
+  <text class="small" x="360" y="563" text-anchor="middle">每个面负责 90° 视野，组合后覆盖 360°</text>
+
+  <!-- 右：二维全景图 -->
+  <rect x="760" y="175" width="400" height="200" rx="4" fill="url(#sky)" stroke="#52707e" stroke-width="2"/>
+  <circle cx="1080" cy="225" r="22" fill="#fef3c7" opacity=".9"/>
+  <path d="M760 310 Q850 265 940 315 T1160 300 V375 H760Z" fill="#477451" opacity=".8"/>
+  <g class="grid">
+    <path d="M760 225 H1160 M760 275 H1160 M760 325 H1160"/>
+    <path d="M810 175 V375 M860 175 V375 M910 175 V375 M960 175 V375 M1010 175 V375 M1060 175 V375 M1110 175 V375"/>
+  </g>
+  <text class="tiny" x="760" y="398" text-anchor="middle">−180°</text>
+  <text class="tiny" x="960" y="398" text-anchor="middle">0° 经度</text>
+  <text class="tiny" x="1160" y="398" text-anchor="middle">+180°</text>
+  <text class="tiny" x="748" y="183" text-anchor="end">+90°</text>
+  <text class="tiny" x="748" y="280" text-anchor="end">0°</text>
+  <text class="tiny" x="748" y="380" text-anchor="end">−90°</text>
+  <circle cx="1010" cy="275" r="6" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+
+  <!-- 右：球面映射 -->
+  <circle cx="1230" cy="350" r="92" fill="url(#sphere-sky)" stroke="#52707e" stroke-width="2"/>
+  <ellipse cx="1230" cy="350" rx="92" ry="30" fill="none" stroke="#fff" stroke-opacity=".55"/>
+  <ellipse cx="1230" cy="350" rx="34" ry="92" fill="none" stroke="#fff" stroke-opacity=".55"/>
+  <path class="flow" d="M1018 282 Q1110 265 1188 324"/>
+  <circle cx="1197" cy="332" r="6" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+  <text class="small" x="1230" y="474" text-anchor="middle">映射到球面方向</text>
+  <text class="tiny" x="960" y="430" text-anchor="middle">横向：经度 −180° ～ +180°</text>
+  <text class="tiny" x="960" y="454" text-anchor="middle">纵向：纬度 +90° ～ −90°</text>
+
+  <rect x="765" y="500" width="550" height="80" rx="10" fill="#edf5f8"/>
+  <text class="label" x="1040" y="535" text-anchor="middle">环境展开为 1 张二维全景图</text>
+  <text class="small" x="1040" y="563" text-anchor="middle">通常为 2:1 宽高比，经纬度对应球面方向</text>
+
+  <text class="small" x="700" y="674" text-anchor="middle">两种格式都能描述完整环境；区别主要在于资源组织、加载方式与采样映射</text>
+</svg>
