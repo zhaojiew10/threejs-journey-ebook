@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">三角形的 UV 展开</title>
+  <desc id="desc">三维三角形 ABC 摊平为二维三角形，为 A、B、C 分别分配 UV 坐标 0,0、1,0 和 0.5,1，并映射到方形纹理的对应位置</desc>
+  <defs>
+    <pattern id="triangle-texture" width="52" height="52" patternUnits="userSpaceOnUse"><rect width="52" height="52" fill="#a778d8"/><rect width="26" height="26" fill="#22d3ee"/><rect x="26" y="26" width="26" height="26" fill="#22d3ee"/><path d="M52 0H0V52" fill="none" stroke="#f8fafc" stroke-width="2"/></pattern>
+    <marker id="flow-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#6d8e9c"/></marker>
+    <style>
+      .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#173444}.subtitle{font:600 19px 'Microsoft YaHei',sans-serif;fill:#173444}.label{font:600 16px 'Microsoft YaHei',sans-serif;fill:#173444}.small{font:15px 'Microsoft YaHei',sans-serif;fill:#526c78}.flow{stroke:#6d8e9c;stroke-width:2.5;fill:none;marker-end:url(#flow-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="620" rx="18" fill="#f6f9fb"/>
+  <text class="title" x="600" y="52" text-anchor="middle">三角形的 UV 展开</text>
+  <text class="subtitle" x="210" y="112" text-anchor="middle">① 三维三角形</text>
+  <text class="subtitle" x="600" y="112" text-anchor="middle">② 摊平并分配 UV</text>
+  <text class="subtitle" x="1000" y="112" text-anchor="middle">③ 对应纹理位置</text>
+
+  <!-- 三维三角形 -->
+  <path d="M90 385 L330 420 L225 175 Z" fill="#818cf8" stroke="#375c6d" stroke-width="3"/>
+  <path d="M90 385 L225 175 L330 420" fill="none" stroke="#ef6a5b" stroke-width="3" stroke-dasharray="8 6"/>
+  <g fill="#ef6a5b"><circle cx="90" cy="385" r="7"/><circle cx="330" cy="420" r="7"/><circle cx="225" cy="175" r="7"/></g>
+  <text class="label" x="65" y="415">A</text>
+  <text class="label" x="340" y="445">B</text>
+  <text class="label" x="215" y="155">C</text>
+  <text class="small" x="210" y="490" text-anchor="middle">顶点在三维空间中具有 x、y、z 坐标</text>
+
+  <path class="flow" d="M365 305 H445"/>
+  <text class="small" x="405" y="280" text-anchor="middle">摊平</text>
+
+  <!-- 二维 UV 三角形 -->
+  <path d="M480 385 L720 420 L615 175 Z" fill="#eaf7f8" stroke="#2995a5" stroke-width="3"/>
+  <g fill="#ef6a5b"><circle cx="480" cy="385" r="7"/><circle cx="720" cy="420" r="7"/><circle cx="615" cy="175" r="7"/></g>
+  <text class="label" x="450" y="415">A (0, 0)</text>
+  <text class="label" x="730" y="445">B (1, 0)</text>
+  <text class="label" x="600" y="155">C (0.5, 1)</text>
+  <text class="small" x="600" y="490" text-anchor="middle">每个顶点额外记录一个二维 UV 坐标</text>
+
+  <path class="flow" d="M755 305 H835"/>
+  <text class="small" x="795" y="280" text-anchor="middle">映射</text>
+
+  <!-- 方形纹理上的三角形采样区域 -->
+  <rect x="860" y="165" width="260" height="260" fill="url(#triangle-texture)" stroke="#52707e" stroke-width="2"/>
+  <path d="M860 425 L1120 425 L990 165 Z" fill="#fff" opacity="0.18" stroke="#ef6a5b" stroke-width="4"/>
+  <g fill="#ef6a5b"><circle cx="860" cy="425" r="7"/><circle cx="1120" cy="425" r="7"/><circle cx="990" cy="165" r="7"/></g>
+  <text class="label" x="835" y="455">A (0, 0)</text>
+  <text class="label" x="1080" y="455">B (1, 0)</text>
+  <text class="label" x="960" y="150">C (0.5, 1)</text>
+  <text class="small" x="990" y="490" text-anchor="middle">三角形读取纹理的对应区域</text>
+
+  <rect x="90" y="540" width="1020" height="55" rx="10" fill="#eaf7f8"/>
+  <text class="label" x="600" y="575" text-anchor="middle">三角形内部各片段的 UV 坐标由三个顶点的 UV 插值得到</text>
+</svg>
